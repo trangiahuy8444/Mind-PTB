@@ -653,25 +653,27 @@ while i &lt;= 5:
     </div>
 
     <!-- =========================================================================
-         TAB 4: BÀI TẬP THỰC HÀNH PHÂN TẦNG (VS CODE)
+         TAB 4: BÀI TẬP THỰC HÀNH PHÂN TẦNG & ÔN TẬP KIỂM TRA (VS CODE)
          ========================================================================= -->
     <div id="pane-practice" class="tab-pane" hidden>
 
       <div class="alert alert-info" style="margin-bottom:18px;">
         <span>💻</span>
         <div>
-          <strong>Quy trình thực hành trên VS Code (33 phút):</strong> Tạo/mở file <code>bai7.py</code>, gõ code theo từng cấp độ và bấm nút <strong>▶ Run</strong>. Nếu lỡ lặp vô hạn, bấm chuột vào khung Terminal và nhấn <strong><code>Ctrl + C</code></strong> để dừng.<br>
-          <strong>Cả lớp bắt buộc hoàn thành Cấp 1 &amp; Cấp 2</strong> (để chuẩn bị kiểm tra Bài 8); <strong>các bạn làm nhanh tiếp tục Cấp 3</strong>.
+          <strong>Thực hành theo 3 chặng ngắn trên VS Code (33 phút):</strong> Mở file <code>bai7.py</code> và bấm <strong>▶ Run</strong>; nếu lặp vô hạn bấm chuột vào Terminal rồi nhấn <strong><code>Ctrl + C</code></strong>.<br>
+          • <strong>Chặng 1 (8 phút):</strong> Cả lớp làm đồng loạt <strong>Bài 1A</strong>.<br>
+          • <strong>Chặng 2 (20 phút):</strong> Làm &amp; giơ tay để thầy chạy thử từng bài — mục tiêu bắt buộc: <strong>Bài 1B + 2A</strong> (còn giờ làm tiếp <strong>2B–2D ôn kiểm tra</strong>; bạn làm nhanh qua <strong>Cấp 3</strong>).<br>
+          • <strong>Chặng 3 (5 phút):</strong> Thầy chiếu VS Code chữa lỗi chung toàn lớp.
         </div>
       </div>
 
       <div class="exercise-box">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 1A: Điền 3 Chỗ Trống (K–Đ–C) &amp; Sửa Lỗi Treo Máy</h3>
-          <span class="badge-level badge-easy">Cấp 1 · Bắt buộc</span>
+          <span class="badge-level badge-easy">Cấp 1 · ⏱ 8 phút đồng loạt</span>
         </div>
-        <p style="font-size:14px; color:#475569;">Copy đoạn Starter Code dưới đây vào <strong>VS Code</strong>, thay <code>___</code> để in dãy số chẵn <code>2, 4, 6, 8, 10</code> bằng <code>while</code>, sau đó sửa đoạn code B đang bị lặp vô hạn:</p>
-        <div class="code-box" style="margin:12px 0;">
+        <p style="font-size:14px; color:#475569;">Copy đoạn Starter Code dưới đây vào <strong>VS Code</strong>, thay <code>___</code> để in dãy số chẵn <code>2, 4, 6, 8, 10</code> bằng <code>while</code>, sau đó thêm 1 dòng để sửa đoạn code B đang bị lặp vô hạn:</p>
+        <div class="code-box" style="margin:12px 0 0;">
           <div class="code-header"><span>starter_1a.py (Copy vào VS Code và điền chỗ trống)</span><button class="btn-copy" data-target="l7-st1a">Sao chép</button></div>
           <div class="code-editor-area"><textarea id="l7-st1a" readonly style="min-height:175px;"># Phần A: Điền 3 mảnh ghép để in 2, 4, 6, 8, 10
 i = ___
@@ -684,21 +686,6 @@ dem = 1
 while dem <= 3:
     print("Xin chao")</textarea></div>
         </div>
-        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
-          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">💡 Xem lời giải</summary>
-          <div class="code-box" style="margin-top:10px;"><div class="code-header"><span>bai1a_kdc.py</span><button class="btn-copy" data-target="l7-s1a">Sao chép</button></div>
-          <div class="code-editor-area"><textarea id="l7-s1a" readonly style="min-height:170px;"># Phần A
-i = 2
-while i <= 10:
-    print(i)
-    i += 2
-
-# Phần B (thêm dòng cập nhật dem += 1)
-dem = 1
-while dem <= 3:
-    print("Xin chao")
-    dem += 1</textarea></div></div>
-        </details>
       </div>
 
       <div class="exercise-box">
@@ -707,22 +694,24 @@ while dem <= 3:
           <span class="badge-level badge-easy">Cấp 1 · Bắt buộc</span>
         </div>
         <p style="font-size:14px; color:#475569;">Nhập điểm số thực <code>diem</code>. Nếu <code>diem &lt; 0</code> hoặc <code>diem &gt; 10</code> thì in <code>"Diem khong hop le, nhap lai!"</code> và bắt nhập lại cho đến khi đúng. Khi hợp lệ, in <code>"Hop le:"</code> kèm điểm.</p>
-        <p style="font-size:13px; color:#64748b; margin-top:6px;"><em>Gợi ý:</em> Dùng khung <code>diem = float(input(...))</code> rồi <code>while diem &lt; 0 or diem &gt; 10:</code></p>
-        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0; margin-top:10px;">
-          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">💡 Xem lời giải</summary>
-          <div class="code-box" style="margin-top:10px;"><div class="code-header"><span>bai1b_kiem_tra_diem.py</span><button class="btn-copy" data-target="l7-s2">Sao chép</button></div>
-          <div class="code-editor-area"><textarea id="l7-s2" readonly style="min-height:120px;">diem = float(input("Nhập điểm (0-10): "))
-while diem &lt; 0 or diem &gt; 10:
+        <table class="testcase-table">
+          <thead><tr><th>Input mẫu</th><th>Output mẫu</th></tr></thead>
+          <tbody><tr><td><code>-2</code><br><code>12</code><br><code>8.5</code></td><td><code>Diem khong hop le, nhap lai!</code><br><code>Diem khong hop le, nhap lai!</code><br><code>Hop le: 8.5</code></td></tr></tbody>
+        </table>
+        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Gợi ý khung code (mở khi bí — tự gõ tay vào VS Code)</summary>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; margin-top:10px; user-select:none; -webkit-user-select:none; overflow-x:auto;">diem = float(input("Nhập điểm (0-10): "))
+while ___ or ___:
     print("Diem khong hop le, nhap lai!")
-    diem = float(input("Nhập điểm (0-10): "))
-print("Hop le:", diem)</textarea></div></div>
+    diem = ___
+print("Hop le:", diem)</pre>
         </details>
       </div>
 
       <div class="exercise-box" style="border:2px solid #2563eb;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài 2: Máy Tính Cộng Dồn (Nhập Tới 0 Thì Dừng)</h3>
-          <span class="badge-level badge-medium">Cấp 2 · Chuẩn kiểm tra Bài 8</span>
+          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài 2A: Máy Tính Cộng Dồn (Nhập Tới 0 Thì Dừng)</h3>
+          <span class="badge-level badge-medium">Cấp 2 · Chuẩn kiểm tra</span>
         </div>
         <p style="font-size:14px; color:#475569;">Viết chương trình liên tục yêu cầu người dùng nhập vào số nguyên. Nếu số khác <code>0</code> thì cộng vào tổng; nếu nhập đúng <code>0</code> thì dừng vòng lặp bằng <code>break</code> và in tổng các số đã nhập.</p>
         <table class="testcase-table">
@@ -730,15 +719,73 @@ print("Hop le:", diem)</textarea></div></div>
           <tbody><tr><td><code>5</code><br><code>12</code><br><code>-3</code><br><code>0</code></td><td><code>14</code></td></tr></tbody>
         </table>
         <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
-          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">💡 Xem lời giải</summary>
-          <div class="code-box" style="margin-top:10px;"><div class="code-header"><span>bai2_cong_don.py</span><button class="btn-copy" data-target="l7-s1">Sao chép</button></div>
-          <div class="code-editor-area"><textarea id="l7-s1" readonly style="min-height:140px;">tong = 0
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Gợi ý khung code (mở khi bí — tự gõ tay vào VS Code)</summary>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; margin-top:10px; user-select:none; -webkit-user-select:none; overflow-x:auto;">tong = ___
 while True:
     n = int(input("Nhập số (0 để dừng): "))
-    if n == 0:
+    if ___:
         break
-    tong += n
-print("Tổng:", tong)</textarea></div></div>
+    tong += ___
+print(tong)</pre>
+        </details>
+      </div>
+
+      <div class="exercise-box" style="border:2px solid #2563eb;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài 2B: Đếm &amp; Tính Tổng Các Số Chẵn Từ 1 Đến n</h3>
+          <span class="badge-level badge-medium">Cấp 2 · Ôn kiểm tra (while + if)</span>
+        </div>
+        <p style="font-size:14px; color:#475569;">Nhập số nguyên dương <code>n</code>. Dùng vòng lặp <code>while</code> kết hợp <code>if</code> (<code>% 2 == 0</code>) để đếm xem từ <code>1</code> đến <code>n</code> có bao nhiêu số chẵn và tính tổng các số chẵn đó.</p>
+        <table class="testcase-table">
+          <thead><tr><th>Input mẫu</th><th>Output mẫu</th></tr></thead>
+          <tbody><tr><td><code>6</code></td><td><code>So luong: 3</code><br><code>Tong chan: 12</code></td></tr></tbody>
+        </table>
+        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Gợi ý từng bước</summary>
+          <ol style="padding-left:18px; margin-top:8px; font-size:13.5px; color:#334155; line-height:1.65;">
+            <li>Khởi tạo <code>dem = 0</code>, <code>tong = 0</code>, <code>i = 1</code> <strong>trước</strong> vòng lặp.</li>
+            <li>Trong <code>while i &lt;= n:</code> kiểm tra <code>if i % 2 == 0:</code> thì tăng <code>dem += 1</code> và <code>tong += i</code>.</li>
+            <li>Nhớ tăng <code>i += 1</code> ở cuối thân <code>while</code> (thẳng hàng với <code>if</code>, không nằm trong <code>if</code>!).</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="exercise-box" style="border:2px solid #2563eb;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài 2C: Nhập Điểm An Toàn &amp; Xếp Loại Học Lực</h3>
+          <span class="badge-level badge-medium">Cấp 2 · Ôn kiểm tra (while + if/elif/else)</span>
+        </div>
+        <p style="font-size:14px; color:#475569;">Kết hợp Bài 1B và Bài 4: bắt người dùng nhập <code>diem</code> hợp lệ trong khoảng <code>0</code> đến <code>10</code> (sai thì nhập lại), sau đó in xếp loại: <code>&gt;= 8</code> → <code>"Gioi"</code>, <code>&gt;= 6.5</code> → <code>"Kha"</code>, <code>&gt;= 5</code> → <code>"Dat"</code>, còn lại → <code>"Chua dat"</code>.</p>
+        <table class="testcase-table">
+          <thead><tr><th>Input mẫu</th><th>Output mẫu</th></tr></thead>
+          <tbody><tr><td><code>15</code><br><code>7.5</code></td><td><code>Diem khong hop le, nhap lai!</code><br><code>Xep loai: Kha</code></td></tr></tbody>
+        </table>
+        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Gợi ý từng bước</summary>
+          <ol style="padding-left:18px; margin-top:8px; font-size:13.5px; color:#334155; line-height:1.65;">
+            <li>Dùng lại vòng <code>while diem &lt; 0 or diem &gt; 10:</code> để ép người dùng nhập đúng.</li>
+            <li>Sau khi thoát khỏi <code>while</code> (đã chắc chắn điểm hợp lệ), viết chuỗi <code>if / elif / elif / else</code> ở ngoài vòng lặp để xếp loại.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="exercise-box" style="border:2px solid #2563eb;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài 2D: Thống Kê Điểm Lớp Học (Ôn Checkpoint 2)</h3>
+          <span class="badge-level badge-medium">Cấp 2 · Ôn kiểm tra tổng hợp</span>
+        </div>
+        <p style="font-size:14px; color:#475569;">Nhập sĩ số <code>n</code> (số nguyên dương). Sau đó lần lượt nhập điểm của <code>n</code> học sinh. Tính và in ra <strong>điểm trung bình</strong> của lớp và <strong>số bạn đạt từ 8.0 trở lên</strong>.</p>
+        <table class="testcase-table">
+          <thead><tr><th>Input mẫu</th><th>Output mẫu</th></tr></thead>
+          <tbody><tr><td><code>3</code><br><code>9.0</code><br><code>6.0</code><br><code>8.5</code></td><td><code>Diem TB: 7.83</code> (hoặc <code>7.833...</code>)<br><code>So ban dat Gioi: 2</code></td></tr></tbody>
+        </table>
+        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Gợi ý từng bước</summary>
+          <ol style="padding-left:18px; margin-top:8px; font-size:13.5px; color:#334155; line-height:1.65;">
+            <li>Đã biết trước lặp đúng <code>n</code> bạn → em có thể dùng <code>while i &lt;= n:</code> (hoặc <code>for</code> Bài 6).</li>
+            <li>Khởi tạo <code>tong = 0</code>, <code>dem_gioi = 0</code>. Mỗi lượt nhập <code>diem = float(input(...))</code>, cộng vào <code>tong</code>; nếu <code>diem &gt;= 8.0</code> thì tăng <code>dem_gioi += 1</code>.</li>
+            <li>Ra ngoài vòng lặp mới tính <code>tb = round(tong / n, 2)</code> và in kết quả.</li>
+          </ol>
         </details>
       </div>
 
@@ -749,23 +796,8 @@ print("Tổng:", tong)</textarea></div></div>
         </div>
         <p style="font-size:14px; color:#475569;">Cho trước mã PIN đúng là <code>"2468"</code>. Người dùng có tối đa <strong>3 lần</strong> nhập. Đúng thì in <code>"Mo khoa thanh cong"</code> và dừng ngay bằng <code>break</code>; nếu sai hết 3 lần thì in <code>"The da bi khoa!"</code>.</p>
         <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
-          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">💡 Xem lời giải</summary>
-          <div class="code-box" style="margin-top:10px;"><div class="code-header"><span>bai3_atm.py</span><button class="btn-copy" data-target="l7-s3">Sao chép</button></div>
-          <div class="code-editor-area"><textarea id="l7-s3" readonly style="min-height:190px;">pin_dung = "2468"
-so_lan = 0
-da_mo = False
-
-while so_lan &lt; 3:
-    nhap = input("Nhập mã PIN: ")
-    so_lan += 1
-    if nhap == pin_dung:
-        print("Mo khoa thanh cong")
-        da_mo = True
-        break
-    print("Sai PIN!")
-
-if not da_mo:
-    print("The da bi khoa!")</textarea></div></div>
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Gợi ý ý tưởng</summary>
+          <p style="margin-top:8px; font-size:13.5px; color:#334155;">Dùng biến đếm <code>so_lan = 0</code> với điều kiện <code>while so_lan &lt; 3:</code> và một biến cờ <code>da_mo = False</code>. Nếu nhập đúng thì gán <code>da_mo = True</code> rồi <code>break</code>; ra ngoài vòng lặp kiểm tra <code>if not da_mo:</code> để in thông báo khóa thẻ.</p>
         </details>
       </div>
 
@@ -780,14 +812,8 @@ if not da_mo:
           <tbody><tr><td><code>2026</code></td><td><code>4</code></td></tr><tr><td><code>7</code></td><td><code>1</code></td></tr></tbody>
         </table>
         <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
-          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">💡 Xem lời giải</summary>
-          <div class="code-box" style="margin-top:10px;"><div class="code-header"><span>bai4_dem_chu_so.py</span><button class="btn-copy" data-target="l7-s4">Sao chép</button></div>
-          <div class="code-editor-area"><textarea id="l7-s4" readonly style="min-height:130px;">n = int(input())
-dem = 0
-while n &gt; 0:
-    n = n // 10
-    dem += 1
-print(dem)</textarea></div></div>
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Gợi ý ý tưởng</summary>
+          <p style="margin-top:8px; font-size:13.5px; color:#334155;">Mỗi lần thực hiện <code>n = n // 10</code> là bỏ đi 1 chữ số bên phải. Cứ lặp <code>while n &gt; 0:</code> thì tăng biến <code>dem += 1</code> cho đến khi <code>n == 0</code>.</p>
         </details>
       </div>
 
@@ -796,32 +822,10 @@ print(dem)</textarea></div></div>
           <h3 style="font-size:18px; font-weight:800; color:#0369a1;">Bài 5: Casino Đoán Số Bí Mật (While + Random + Continue)</h3>
           <span class="badge-level badge-hard">Cấp 3 · ⭐ Thử thách</span>
         </div>
-        <p style="font-size:14px; color:#475569;">Dùng <code>import random</code> tạo số bí mật từ 1 đến 50. Cho phép tối đa 7 lượt đoán. Nếu người chơi nhập số ngoài khoảng 1–50, dùng <code>continue</code> để không trừ lượt và yêu cầu nhập lại!</p>
+        <p style="font-size:14px; color:#475569;">Dùng <code>import random</code> và <code>random.randint(1, 50)</code> tạo số bí mật. Cho phép tối đa 7 lượt đoán. Nếu người chơi nhập số ngoài khoảng 1–50, dùng <code>continue</code> để không trừ lượt và yêu cầu nhập lại!</p>
         <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
-          <summary style="font-weight:700; color:#0369a1; cursor:pointer;">💡 Xem lời giải</summary>
-          <div class="code-box" style="margin-top:10px;"><div class="code-header"><span>bai5_doan_so.py</span><button class="btn-copy" data-target="l7-s5">Sao chép</button></div>
-          <div class="code-editor-area"><textarea id="l7-s5" readonly style="min-height:240px;">import random
-bi_mat = random.randint(1, 50)
-luot = 0
-thang = False
-
-while luot &lt; 7:
-    doan = int(input("Đoán số (1-50): "))
-    if doan &lt; 1 or doan &gt; 50:
-        print("Chỉ nhập từ 1 đến 50! Không tính lượt.")
-        continue
-    luot += 1
-    if doan == bi_mat:
-        print("Chính xác! Bạn thắng sau", luot, "lượt!")
-        thang = True
-        break
-    elif doan &lt; bi_mat:
-        print("Số bí mật LỚN hơn!")
-    else:
-        print("Số bí mật NHỎ hơn!")
-
-if not thang:
-    print("GAME OVER! Số bí mật là:", bi_mat)</textarea></div></div>
+          <summary style="font-weight:700; color:#0369a1; cursor:pointer;">🧭 Gợi ý ý tưởng</summary>
+          <p style="margin-top:8px; font-size:13.5px; color:#334155;">Kiểm tra <code>if doan &lt; 1 or doan &gt; 50:</code> trước khi tăng <code>luot += 1</code> và gọi <code>continue</code>. Nếu đoán đúng thì báo thắng và <code>break</code>; nếu sai thì gợi ý lớn hơn / nhỏ hơn.</p>
         </details>
       </div>
 
