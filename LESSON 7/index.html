@@ -653,7 +653,7 @@ while i &lt;= 5:
     </div>
 
     <!-- =========================================================================
-         TAB 4: BÀI TẬP THỰC HÀNH PHÂN TẦNG & ÔN TẬP KIỂM TRA (VS CODE)
+         TAB 4: BÀI TẬP THỰC HÀNH PHÂN TẦNG & ÔN CHECKPOINT 2 (VS CODE)
          ========================================================================= -->
     <div id="pane-practice" class="tab-pane" hidden>
 
@@ -662,7 +662,7 @@ while i &lt;= 5:
         <div>
           <strong>Thực hành theo 3 chặng ngắn trên VS Code (33 phút):</strong> Mở file <code>bai7.py</code> và bấm <strong>▶ Run</strong>; nếu lặp vô hạn bấm chuột vào Terminal rồi nhấn <strong><code>Ctrl + C</code></strong>.<br>
           • <strong>Chặng 1 (8 phút):</strong> Cả lớp làm đồng loạt <strong>Bài 1A</strong>.<br>
-          • <strong>Chặng 2 (20 phút):</strong> Làm &amp; giơ tay để thầy chạy thử từng bài — mục tiêu bắt buộc: <strong>Bài 1B + 2A</strong> (còn giờ làm tiếp <strong>2B–2D ôn kiểm tra</strong>; bạn làm nhanh qua <strong>Cấp 3</strong>).<br>
+          • <strong>Chặng 2 (20 phút):</strong> Làm &amp; giơ tay để thầy chạy thử từng bài — nhóm yếu hoàn thành <strong>Bài 1B, 1C</strong> rồi qua chuỗi <strong>Ôn Checkpoint 2 (CP-1 → CP-2)</strong>; các bạn làm nhanh đi thẳng tới <strong>CP-5</strong> và <strong>Cấp 3</strong>.<br>
           • <strong>Chặng 3 (5 phút):</strong> Thầy chiếu VS Code chữa lỗi chung toàn lớp.
         </div>
       </div>
@@ -708,10 +708,10 @@ print("Hop le:", diem)</pre>
         </details>
       </div>
 
-      <div class="exercise-box" style="border:2px solid #2563eb;">
+      <div class="exercise-box">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài 2A: Máy Tính Cộng Dồn (Nhập Tới 0 Thì Dừng)</h3>
-          <span class="badge-level badge-medium">Cấp 2 · Chuẩn kiểm tra</span>
+          <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 1C: Máy Tính Cộng Dồn (Nhập Tới 0 Thì Dừng)</h3>
+          <span class="badge-level badge-easy">Cấp 1 · Bắt buộc</span>
         </div>
         <p style="font-size:14px; color:#475569;">Viết chương trình liên tục yêu cầu người dùng nhập vào số nguyên. Nếu số khác <code>0</code> thì cộng vào tổng; nếu nhập đúng <code>0</code> thì dừng vòng lặp bằng <code>break</code> và in tổng các số đã nhập.</p>
         <table class="testcase-table">
@@ -732,59 +732,106 @@ print(tong)</pre>
 
       <div class="exercise-box" style="border:2px solid #2563eb;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài 2B: Đếm &amp; Tính Tổng Các Số Chẵn Từ 1 Đến n</h3>
-          <span class="badge-level badge-medium">Cấp 2 · Ôn kiểm tra (while + if)</span>
+          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài CP-1: Tìm Các Ước Của Một Số (Mảnh ghép 1/4)</h3>
+          <span class="badge-level badge-medium">Ôn Checkpoint 2 · Bước 1/5</span>
         </div>
-        <p style="font-size:14px; color:#475569;">Nhập số nguyên dương <code>n</code>. Dùng vòng lặp <code>while</code> kết hợp <code>if</code> (<code>% 2 == 0</code>) để đếm xem từ <code>1</code> đến <code>n</code> có bao nhiêu số chẵn và tính tổng các số chẵn đó.</p>
+        <p style="font-size:14px; color:#475569;">Nhập số nguyên dương <code>n</code>. Dùng vòng lặp kiểm tra các số <code>j</code> từ <code>2</code> đến <code>n - 1</code>: nếu <code>n % j == 0</code> thì in <code>j</code> trên cùng 1 dòng (<code>end=" "</code>).</p>
         <table class="testcase-table">
           <thead><tr><th>Input mẫu</th><th>Output mẫu</th></tr></thead>
-          <tbody><tr><td><code>6</code></td><td><code>So luong: 3</code><br><code>Tong chan: 12</code></td></tr></tbody>
+          <tbody><tr><td><code>12</code></td><td><code>2 3 4 6</code></td></tr><tr><td><code>7</code></td><td><em>(Không in gì vì 7 là số nguyên tố!)</em></td></tr></tbody>
         </table>
         <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
           <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Gợi ý từng bước</summary>
           <ol style="padding-left:18px; margin-top:8px; font-size:13.5px; color:#334155; line-height:1.65;">
-            <li>Khởi tạo <code>dem = 0</code>, <code>tong = 0</code>, <code>i = 1</code> <strong>trước</strong> vòng lặp.</li>
-            <li>Trong <code>while i &lt;= n:</code> kiểm tra <code>if i % 2 == 0:</code> thì tăng <code>dem += 1</code> và <code>tong += i</code>.</li>
-            <li>Nhớ tăng <code>i += 1</code> ở cuối thân <code>while</code> (thẳng hàng với <code>if</code>, không nằm trong <code>if</code>!).</li>
+            <li>Dùng <code>for j in range(2, n):</code> (hoặc <code>j = 2</code> kết hợp <code>while j &lt; n:</code>).</li>
+            <li>Bên trong kiểm tra <code>if n % j == 0:</code> rồi <code>print(j, end=" ")</code>.</li>
           </ol>
         </details>
       </div>
 
       <div class="exercise-box" style="border:2px solid #2563eb;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài 2C: Nhập Điểm An Toàn &amp; Xếp Loại Học Lực</h3>
-          <span class="badge-level badge-medium">Cấp 2 · Ôn kiểm tra (while + if/elif/else)</span>
+          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài CP-2: Kiểm Tra 1 Số Có Phải Số Nguyên Tố? (Mảnh ghép 2/4)</h3>
+          <span class="badge-level badge-medium">Ôn Checkpoint 2 · Bước 2/5</span>
         </div>
-        <p style="font-size:14px; color:#475569;">Kết hợp Bài 1B và Bài 4: bắt người dùng nhập <code>diem</code> hợp lệ trong khoảng <code>0</code> đến <code>10</code> (sai thì nhập lại), sau đó in xếp loại: <code>&gt;= 8</code> → <code>"Gioi"</code>, <code>&gt;= 6.5</code> → <code>"Kha"</code>, <code>&gt;= 5</code> → <code>"Dat"</code>, còn lại → <code>"Chua dat"</code>.</p>
+        <p style="font-size:14px; color:#475569;">Nhập số nguyên <code>n &gt;= 2</code>. Tạo biến cờ <code>is_prime = True</code>. Nếu tìm thấy số <code>j</code> trong khoảng <code>2</code> đến <code>n - 1</code> mà <code>n % j == 0</code> thì đổi <code>is_prime = False</code> và gọi <code>break</code>. Cuối chương trình in kết luận.</p>
         <table class="testcase-table">
           <thead><tr><th>Input mẫu</th><th>Output mẫu</th></tr></thead>
-          <tbody><tr><td><code>15</code><br><code>7.5</code></td><td><code>Diem khong hop le, nhap lai!</code><br><code>Xep loai: Kha</code></td></tr></tbody>
+          <tbody><tr><td><code>7</code></td><td><code>7 la so nguyen to</code></td></tr><tr><td><code>9</code></td><td><code>9 khong phai so nguyen to</code></td></tr></tbody>
+        </table>
+        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Gợi ý khung code (mở khi bí — tự gõ tay vào VS Code)</summary>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; margin-top:10px; user-select:none; -webkit-user-select:none; overflow-x:auto;">n = int(input("Nhập n (>= 2): "))
+is_prime = True
+j = 2
+while j &lt; n:
+    if ___:
+        is_prime = False
+        break
+    j += 1
+if is_prime:
+    print(n, "la so nguyen to")
+else:
+    print(n, "khong phai so nguyen to")</pre>
+        </details>
+      </div>
+
+      <div class="exercise-box" style="border:2px solid #2563eb;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài CP-3: In Ngang &amp; Tính Tổng Số Chẵn <code>2 + 4 + ... + n</code> (Mảnh ghép 3/4)</h3>
+          <span class="badge-level badge-medium">Ôn Checkpoint 2 · Bước 3/5</span>
+        </div>
+        <p style="font-size:14px; color:#475569;">Nhập số chẵn <code>n</code>. Dùng vòng lặp in tất cả số chẵn từ <code>2</code> đến <code>n</code> trên <strong>cùng một dòng</strong> (<code>end=" "</code>), sau đó xuống dòng in tổng <code>s</code> (luyện kỹ năng in ngang + cộng dồn cho bài thi).</p>
+        <table class="testcase-table">
+          <thead><tr><th>Input mẫu</th><th>Output mẫu</th></tr></thead>
+          <tbody><tr><td><code>10</code></td><td><code>2 4 6 8 10</code><br><code>Tong: 30</code></td></tr></tbody>
         </table>
         <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
           <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Gợi ý từng bước</summary>
           <ol style="padding-left:18px; margin-top:8px; font-size:13.5px; color:#334155; line-height:1.65;">
-            <li>Dùng lại vòng <code>while diem &lt; 0 or diem &gt; 10:</code> để ép người dùng nhập đúng.</li>
-            <li>Sau khi thoát khỏi <code>while</code> (đã chắc chắn điểm hợp lệ), viết chuỗi <code>if / elif / elif / else</code> ở ngoài vòng lặp để xếp loại.</li>
+            <li>Khởi tạo <code>s = 0</code>, dùng <code>for i in range(2, n + 1, 2):</code> hoặc <code>while i &lt;= n:</code> tăng <code>i += 2</code>.</li>
+            <li>Trong vòng lặp vừa <code>print(i, end=" ")</code> vừa cộng <code>s += i</code>.</li>
+            <li>Sau vòng lặp dùng <code>print("\nTong:", s)</code> để xuống dòng in tổng.</li>
           </ol>
         </details>
       </div>
 
       <div class="exercise-box" style="border:2px solid #2563eb;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài 2D: Thống Kê Điểm Lớp Học (Ôn Checkpoint 2)</h3>
-          <span class="badge-level badge-medium">Cấp 2 · Ôn kiểm tra tổng hợp</span>
+          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài CP-4: Luyện 2 Mẫu Code Hay Thi Trắc Nghiệm Checkpoint 2</h3>
+          <span class="badge-level badge-medium">Ôn Checkpoint 2 · Bước 4/5</span>
         </div>
-        <p style="font-size:14px; color:#475569;">Nhập sĩ số <code>n</code> (số nguyên dương). Sau đó lần lượt nhập điểm của <code>n</code> học sinh. Tính và in ra <strong>điểm trung bình</strong> của lớp và <strong>số bạn đạt từ 8.0 trở lên</strong>.</p>
+        <p style="font-size:14px; color:#475569;">Tự gõ vào VS Code và chạy kiểm chứng 2 yêu cầu ngắn (bám sát Câu 6 &amp; Câu 9 đề Checkpoint 2):</p>
+        <ul style="padding-left:18px; font-size:14px; color:#334155; line-height:1.7; margin:8px 0;">
+          <li><strong>Phần A:</strong> Dùng <code>for</code> và phép nhân chuỗi <code>str(i) * 5</code> để in 5 dòng: <code>11111</code>, <code>22222</code>, <code>33333</code>, <code>44444</code>, <code>55555</code>.</li>
+          <li><strong>Phần B:</strong> Dùng <code>while i &lt; 10:</code> (bắt đầu từ <code>i = 0</code>, tăng <code>i += 1</code> ở đầu), bỏ qua số <code>5</code> bằng <code>continue</code>, in ngang <code>end=" "</code>, và dừng ngay sau khi in số <code>8</code> bằng <code>break</code>.</li>
+        </ul>
         <table class="testcase-table">
-          <thead><tr><th>Input mẫu</th><th>Output mẫu</th></tr></thead>
-          <tbody><tr><td><code>3</code><br><code>9.0</code><br><code>6.0</code><br><code>8.5</code></td><td><code>Diem TB: 7.83</code> (hoặc <code>7.833...</code>)<br><code>So ban dat Gioi: 2</code></td></tr></tbody>
+          <thead><tr><th>Phần</th><th>Output chuẩn</th></tr></thead>
+          <tbody><tr><td>Phần A</td><td><code>11111</code> / <code>22222</code> / <code>33333</code> / <code>44444</code> / <code>55555</code></td></tr><tr><td>Phần B</td><td><code>1 2 3 4 6 7 8</code></td></tr></tbody>
         </table>
-        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
-          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Gợi ý từng bước</summary>
+      </div>
+
+      <div class="exercise-box" style="border:2px solid #0284c7; background:#f0f9ff;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-size:18px; font-weight:800; color:#0369a1;">Bài CP-5: Lắp Ghép Đề Thi Thực Hành — Số Nguyên Tố Bé Hơn 100</h3>
+          <span class="badge-level badge-medium">Ôn Checkpoint 2 · ⭐ Bước 5/5 (5 điểm)</span>
+        </div>
+        <p style="font-size:14px; color:#334155;">Ghép <strong>Bài CP-2</strong> và <strong>Bài CP-3</strong> thành bài thi hoàn chỉnh: viết chương trình in ra tất cả các <strong>số nguyên tố bé hơn <code>n</code></strong> trên cùng 1 dòng (<code>end=" "</code>) và tính tổng của chúng. Hãy chạy thử với <code>n = 20</code> trước, đúng rồi mới đổi sang <code>n = 100</code>!</p>
+        <table class="testcase-table">
+          <thead><tr><th>Giá trị thử</th><th>Output chuẩn để tự đối chiếu</th></tr></thead>
+          <tbody>
+            <tr><td><code>n = 20</code></td><td><code>2 3 5 7 11 13 17 19</code><br><code>Tong: 77</code></td></tr>
+            <tr><td><code>n = 100</code></td><td>25 số từ <code>2</code> đến <code>97</code><br><code>Tong: 1060</code></td></tr>
+          </tbody>
+        </table>
+        <details style="background:#ffffff; padding:12px; border-radius:8px; border:1px solid #bae6fd;">
+          <summary style="font-weight:700; color:#0369a1; cursor:pointer;">🧭 Gợi ý cách lắp ghép (không lộ code)</summary>
           <ol style="padding-left:18px; margin-top:8px; font-size:13.5px; color:#334155; line-height:1.65;">
-            <li>Đã biết trước lặp đúng <code>n</code> bạn → em có thể dùng <code>while i &lt;= n:</code> (hoặc <code>for</code> Bài 6).</li>
-            <li>Khởi tạo <code>tong = 0</code>, <code>dem_gioi = 0</code>. Mỗi lượt nhập <code>diem = float(input(...))</code>, cộng vào <code>tong</code>; nếu <code>diem &gt;= 8.0</code> thì tăng <code>dem_gioi += 1</code>.</li>
-            <li>Ra ngoài vòng lặp mới tính <code>tb = round(tong / n, 2)</code> và in kết quả.</li>
+            <li>Tạo <code>s = 0</code> ở đầu chương trình.</li>
+            <li>Cho <code>i</code> chạy từ <code>2</code> đến <code>n - 1</code> (ví dụ <code>range(2, 100)</code> — chú ý đề ghi <strong>bé hơn 100</strong>).</li>
+            <li>Với mỗi số <code>i</code>, chạy lại đúng logic <strong>CP-2</strong> (đặt <code>is_prime = True</code>, kiểm tra <code>j</code> từ <code>2</code> đến <code>i - 1</code>).</li>
+            <li>Nếu <code>is_prime</code> đúng thì cộng <code>s += i</code> và <code>print(i, end=" ")</code>.</li>
           </ol>
         </details>
       </div>
