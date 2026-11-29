@@ -1,78 +1,81 @@
 # KẾ HOẠCH BÀI DẠY (GIÁO ÁN 120 PHÚT)
 ## BÀI 7: VÒNG LẶP VÔ HẠN (WHILE), BREAK & CONTINUE
 **Khóa học:** Lập trình Python Cơ Bản (`TT-C4K-PTB30`)  
+**Đối tượng lớp:** 13 học sinh (10–11 bạn học lực khá yếu, 2–3 bạn giỏi)  
 **Thời lượng:** 120 phút  
+**Môi trường thực hành trên lớp:** **VS Code** (`bai7.py` + Terminal tích hợp, nhấn `Ctrl + C` khi cần ngắt vòng lặp vô hạn)  
 **Giáo viên phụ trách:** Thầy Huy Trần  
-**Học liệu tương tác đi kèm:** `LESSON 7/index.html` · Mã nguồn mẫu: `LESSON 7/bai7_vong_lap_while.py`
+**Học liệu đi kèm:** `LESSON 7/index.html` (TV Mode + Mô phỏng + Thực hành phân tầng) · Mã nguồn mẫu: `LESSON 7/bai7_vong_lap_while.py` · Trắc nghiệm Wayground: `LESSON 7/Trac_Nghiem_Bai_7_Wayground.pdf`  
+**Lưu ý phạm vi lớp học:** **Bỏ hoàn toàn phần `while` lồng nhau** để cả lớp nắm thật chắc nền tảng `while` đơn, `break` và chuẩn bị cho **Bài 8: Giải quyết vấn đề + Ôn tập kiểm tra**.
 
 ---
 
-## I. MỤC TIÊU BÀI HỌC
+## I. MỤC TIÊU BÀI HỌC PHÂN TẦNG (10 YẾU + 3 GIỎI)
 
-### 1. Kiến thức
-- Phân biệt rõ **vòng lặp hữu hạn (`for`)** và **vòng lặp theo điều kiện / vô hạn (`while`)**.
-- Hiểu cú pháp `while <điều_kiện>:`, cơ chế kiểm tra điều kiện trước mỗi lượt và nguyên nhân gây ra **vòng lặp vô hạn (Infinite Loop)**.
-- Thành thạo 2 từ khóa điều khiển luồng: `break` (thoát hẳn khỏi vòng lặp) và `continue` (bỏ qua phần còn lại của lượt hiện tại, quay lại kiểm tra điều kiện).
-- Nắm được cấu trúc `while True:` kết hợp `if ...: break` (mô hình Game Loop & kiểm tra nhập liệu) và `while` lồng nhau.
-- Đọc và vẽ được **Sơ đồ khối (Flowchart)** của vòng lặp `while`.
-
-### 2. Kỹ năng
-- Biết sử dụng tổ hợp phím cứu hộ **`Ctrl + C`** trên Terminal khi chạy nhầm vòng lặp vô hạn.
-- Chuyển đổi qua lại giữa `for` và `while` cho các bài toán đếm từ 1 đến n, đồng thời chọn đúng `while` cho bài toán chưa biết trước số lần lặp.
-- Trace code từng bước khi có `break` và `continue`, tránh bẫy quên tăng biến đếm trước `continue`.
-
-### 3. Phẩm chất
-- Tư duy phòng vệ (Defensive Programming): luôn kiểm tra điều kiện dừng trước khi nhấn Run.
-- Kiên trì tìm nguyên nhân logic khi chương trình "treo" hoặc chạy sai số lượt.
-
----
-
-## II. LIÊN KẾT KIẾN THỨC
-
-| Bài trước / Sau | Sự liên kết với Bài 7 |
-| :--- | :--- |
-| Bài 3 & Bài 4 – Biểu thức điều kiện `True`/`False`, sơ đồ khối | `while <điều_kiện>:` sử dụng chính các biểu thức so sánh/logic và hình thoi Flowchart đã học |
-| Bài 5 – Kiểm tra tính hợp lệ dữ liệu | Dùng `while` bắt người dùng nhập lại khi dữ liệu sai (ví dụ: `kwh < 0`) |
-| Bài 6 – Vòng lặp `for` & `range()` | So sánh `for` (biết trước số lần lặp) vs `while` (lặp cho đến khi điều kiện sai) |
-| **→ Bài 8** | Vận dụng toàn bộ kiến thức (Biến, Ép kiểu, Toán tử, `if`, `for`, `while True`) vào dự án game **Sinh Tồn Trên Hoang Đảo** |
-
----
-
-## III. TIẾN TRÌNH DẠY HỌC (120 PHÚT)
-
-| Thời gian | Hoạt động | Nội dung & Phương pháp | Học liệu |
-| :--- | :--- | :--- | :--- |
-| **00' – 15'** | **HĐ1: Khởi động – "Virus treo máy" & Ctrl+C** | GV chạy thử đoạn `while True: print("MindX")` trên máy chiếu để HS thấy màn hình chạy liên tục, sau đó dạy phím cứu hộ `Ctrl + C`. Đặt vấn đề so sánh với `for` Bài 6: *"Nhập mật khẩu đến khi đúng dùng `for` được không?"* | Terminal + Tab 1 mục 1 |
-| **15' – 35'** | **HĐ2: Cú pháp `while` & Sơ đồ khối** | Phân tích 3 mảnh ghép sống còn của `while`: **Khởi tạo – Điều kiện – Cập nhật**. Vẽ Flowchart vòng quay từ thân lệnh quay ngược lên hình thoi điều kiện. | Tab 1 mục 2, 3 |
-| **35' – 55'** | **HĐ3: `break`, `continue` & While-Loop Tracer** | Mở Tab 2 chạy While Tracer ở 4 chế độ (`count`, `password`, `break`, `continue`). Chỉ ra điểm khác biệt giữa `break` và `continue`, đặc biệt bẫy `continue` đứng trước `i += 1`. | Tab 2 – Tracer |
-| **55' – 65'** | **HĐ4: Thử thách Mini Game Đoán Số** | HS chơi thử Game Đoán Số 1–50 ngay trên Tab 2, sau đó đọc xem Game Loop dùng `while True:` và `break` ra sao. | Tab 2 – Mini Game |
-| **65' – 70'** | Nghỉ giải lao | | |
-| **70' – 100'** | **HĐ5: Thực hành có hướng dẫn** | HS làm Bài 1 → 5 trên Code Lab / VS Code: nhập đến `-1` thì dừng, đăng nhập mật khẩu giới hạn 3 lần, tính tổng các số nhập vào, kiểm tra số nguyên dương hợp lệ. | Tab 4 & Code Lab |
-| **100' – 112'** | **HĐ6: Trắc nghiệm phản xạ** | HS làm 12 câu trên Tab 3. GV chữa các câu hay nhầm giữa `break`/`continue` và vòng lặp vô hạn. | Tab 3 |
-| **112' – 120'** | **HĐ7: Tổng kết & cầu nối Bài 8** | Chốt bảng chọn `for` vs `while`. Giới thiệu dự án Studio Game **Sinh Tồn Trên Hoang Đảo** ở Bài 8. | Tab 1 mục cầu nối |
-
----
-
-## IV. NỘI DUNG TRỌNG TÂM & LỖI THƯỜNG GẶP
-
-1. `while <điều_kiện>:` lặp **chừng nào điều kiện còn `True`**. Khi điều kiện thành `False`, vòng lặp kết thúc.
-2. `while True:` tạo vòng lặp vô hạn có chủ đích — **bắt buộc** phải có nhánh `if ...: break` ở bên trong để thoát ra.
-3. `break`: nhảy ra **khỏi hẳn** vòng lặp ngay lập tức.
-4. `continue`: bỏ qua các dòng còn lại **của lượt hiện tại**, nhảy lên kiểm tra lại điều kiện `while` cho lượt mới.
-
-| Lỗi thường gặp | Nguyên nhân | Cách khắc phục |
+| Tầng mục tiêu | Đối tượng | Yêu cầu cần đạt cuối buổi 7 |
 | :--- | :--- | :--- |
-| Chương trình chạy mãi không dừng | Quên cập nhật biến điều kiện (`i += 1`) hoặc điều kiện luôn `True` | Nhấn `Ctrl + C`; kiểm tra lại câu lệnh làm thay đổi biến điều kiện |
-| Treo máy khi dùng `continue` | Đặt `continue` nằm **trước** dòng `i += 1` | Luôn cập nhật biến `i += 1` trước khi gọi `continue` |
-| Nhầm `=` và `==` trong điều kiện `while` | Viết `while n = 0:` | Sửa thành `while n == 0:` hoặc `while n != 0:` |
-| Quên ép kiểu khi nhập điều kiện dừng | `n = input()` so sánh với `-1` (`"-1" != -1` luôn `True`) | Bọc `int(input())` |
+| **Tầng Lõi (Bắt buộc)** | **100% cả lớp** (ưu tiên 10–11 bạn yếu) | 1. Phân biệt được khi nào dùng `for` (biết trước số lần) và khi nào dùng `while` (lặp theo điều kiện).<br>2. Viết đúng **3 mảnh ghép K–Đ–C** (*Khởi tạo – Điều kiện – Cập nhật*) và biết bấm **`Ctrl + C`** trên Terminal VS Code để thoát vòng lặp vô hạn.<br>3. Đọc hiểu **Sơ đồ khối (Flowchart)** của vòng lặp `while` đơn giản.<br>4. Tự viết (hoặc hoàn thiện theo khung) bài **kiểm tra nhập lại đến khi đúng** và **cộng dồn dừng khi nhập `0`** (`while True:` + `break`). |
+| **Tầng Hiểu nhanh** | Cả lớp (quan sát trực quan) | Hiểu ý nghĩa lệnh **`continue`** (bỏ qua phần còn lại của lượt hiện tại, quay lên kiểm tra điều kiện) qua mô phỏng Tracer và đọc hiểu code; **không ép học sinh yếu tự code phức tạp với `continue`**. |
+| **Tầng Mở rộng** | **2–3 bạn giỏi** | Tự giải các bài nâng cao: **Khóa thẻ ATM tối đa 3 lần sai**, **Đếm số chữ số (`// 10`)**, và **Game Đoán số bí mật (`random` + `continue`)**. |
 
 ---
 
-## V. BÀI TẬP VỀ NHÀ
+## II. LIÊN KẾT KIẾN THỨC (BÀI 6 → BÀI 7 → BÀI 8)
 
-1. Dùng `while` in tất cả các số chia hết cho 3 từ 1 đến `n`.
-2. Viết chương trình máy tính cộng dồn: liên tục yêu cầu người dùng nhập số, cộng vào tổng; khi nhập `0` thì dừng và in tổng cuối cùng.
-3. Viết chương trình yêu cầu nhập điểm thi hợp lệ (từ `0` đến `10`). Nếu nhập sai (âm hoặc `> 10`), thông báo lỗi và bắt nhập lại cho đến khi hợp lệ.
-4. Viết hệ thống khóa thẻ ATM: mật khẩu đúng là `"2468"`. Cho phép nhập tối đa 3 lần; đúng thì in `"Mở khóa thành công"`, sai hết 3 lần thì in `"Thẻ đã bị khóa!"`.
-5. *(Nâng cao)* Viết game Đoán Số Bí Mật (từ 1 đến 100) với tối đa 7 lượt đoán, gợi ý `"Lớn hơn"` hoặc `"Nhỏ hơn"` sau mỗi lượt.
+| Bài học | Sự liên kết với Bài 7 |
+| :--- | :--- |
+| **Bài 1–3** – `print()`, `input()`, `int()`/`float()`, toán tử `//`, `+=` | Bẫy kinh điển: quên `int(input())` khiến `while n != 0:` lặp vô hạn vì `"0" != 0` luôn `True`. |
+| **Bài 4–5** – Biểu thức điều kiện, dấu `:`, thụt lề, kiểm tra hợp lệ | `while <điều_kiện>:` dùng chung quy tắc dấu `:` và thụt lề 4 dấu cách giống `if`; ứng dụng bắt nhập lại dữ liệu sai. |
+| **Bài 6** – Vòng lặp `for` & `range()` | So sánh song song `for` (hữu hạn, biết trước số lần) vs `while` (lặp khi điều kiện còn `True`). |
+| **→ Bài 8 (Sắp tới)** – **Giải quyết vấn đề + Ôn tập kiểm tra** | Kết hợp **biến + ép kiểu + `if/elif/else` + `for` + `while True` & `break`** vào bài toán tổng hợp và đề kiểm tra. |
+
+---
+
+## III. TIẾN TRÌNH DẠY HỌC CHI TIẾT (120 PHÚT)
+
+> **Nguyên tắc nhịp điệu cho hình thức dạy mới:**  
+> Nửa đầu buổi đi liền mạch trên **Chế độ TV** (mỗi nhịp giảng 8–10 phút, xen hỏi miệng); **chỉ mở VS Code đúng 2 lần** (1 lần *Gõ cùng thầy* 14' và 1 lần *Thực hành phân tầng* 33'). Nhắc HS **"gập màn hình 50%" / bỏ tay khỏi bàn phím** trong các đoạn giảng TV Mode để cả lớp không bị rơi nhịp.
+
+| Thời gian | Hoạt động & Công cụ | Kịch bản triển khai (Thầy – HS yếu – HS giỏi) |
+| :--- | :--- | :--- |
+| **00' – 10'** *(10')* | **HĐ1: Khởi động — Ôn nhanh Bài 6 & Phân biệt `for` vs `while`**<br>*📺 TV Mode · Tab 1* | • **3' đầu (lấy tự tin cho nhóm yếu):** Hỏi miệng 2 câu siêu ngắn từ Bài 6 (*`range(1, 5)` tạo ra những số nào? Muốn in `"MindX"` đúng 5 lần dùng vòng lặp gì?* — gọi HS yếu trả lời).<br>• **7' sau:** Chiếu **3 cặp câu Thảo luận** trên Tab 1 (chép từ 20 lần vs đến khi thuộc; chạy 3 vòng vs trong 60 phút; xem 2 tập vs đến giờ đi ngủ). Cho HS giơ tay chọn rồi bấm `Hiện đáp án`.<br>• **Chốt 1 câu:** **`for` = biết trước mấy lần · `while` = lặp tiếp chừng nào điều kiện còn ĐÚNG**. |
+| **10' – 28'** *(18')* | **HĐ2: 3 Mảnh ghép K–Đ–C + Bẫy "Treo máy" + Sơ đồ khối**<br>*📺 TV Mode · Tab 1 + Demo VS Code* | • **So sánh song song:** Chiếu 2 cột code in `1 → 5` bằng `for` (Bài 6) và `while` (Bài 7) để HS thấy sự tương ứng.<br>• **Đóng khung công thức K–Đ–C:** ① **K**hởi tạo (`i = 1`) → ② **Đ**iều kiện (`while i <= 5:`) → ③ **C**ập nhật (`i += 1`).<br>• **Demo gây ấn tượng trên VS Code (3'):** Thầy xóa dòng `i += 1` rồi bấm `Run` trên máy chiếu → Terminal chạy số `1` liên tục không dừng → dạy ngay phím cứu hộ **`Ctrl + C`**.<br>• **Sơ đồ khối mô phỏng (5'):** Bấm `▶ Bước tiếp` 1 lượt sơ đồ khối `i = 1..3`, nhấn mạnh mũi tên quay ngược từ thân lặp về hình thoi điều kiện. |
+| **28' – 42'** *(14')* | **HĐ3: "Gõ cùng thầy" (We Do) trên VS Code**<br>*💻 Cả lớp mở VS Code (`bai7.py`)* | • **Bài mẫu A (6'):** Thầy gõ từng dòng in `1 → 5` bằng `while`, cả lớp gõ theo và chạy thành công. Yêu cầu HS tự sửa 1 con số để in `1 → 10` (thầy đi 1 vòng nhanh check 100% lớp chạy được).<br>• **Bài mẫu B (8'):** Nhập mật khẩu đúng `"1234"` mới dừng bằng dạng thuần `while mk != "1234":` (**chưa đưa `while True` vội** để nhóm yếu hiểu bản chất điều kiện dừng).<br>• *Nhóm 2–3 bạn giỏi xong sớm:* tự nâng cấp Bài mẫu B thành kiểm tra điểm hợp lệ `0–10`. |
+| **42' – 56'** *(14')* | **HĐ4: Cửa thoát hiểm `while True:` + `break` & Nhìn nhanh `continue`**<br>*📺 TV Mode · Tab 1 → Tab 2 (Tracer)* | • **Đặt vấn đề từ Bài mẫu B (4'):** *"Ở Bài mẫu B phải viết `input()` 2 lần rất dễ quên — muốn viết `input()` 1 lần duy nhất thì dùng `while True:` + `if ...: break` (cửa thoát hiểm)."*<br>• **Chạy While Tracer trên Tab 2 (10'):** Bấm từng bước 2 kịch bản:<br>  1. `break` (gặp `4` thoát hẳn vòng lặp).<br>  2. `continue` (bỏ qua số `3`, nhảy lên kiểm tra lại điều kiện; chỉ rõ bẫy đặt `i += 1` trước `continue`).<br>• **Chốt rõ phạm vi thi:** Đi kiểm tra cần nắm chắc **`while` + `break`**; `continue` hiểu ý nghĩa để đọc code. |
+| **56' – 62'** *(6')* | **Nghỉ giải lao** | HS nghỉ mắt; mở sẵn Mini Game Đoán số trên Tab 2 cho HS thích lên bấm thử 2–3 phút. |
+| **62' – 95'** *(33')* | **HĐ5: Thực hành phân tầng 3 Cấp độ trên VS Code**<br>*💻 Tab 4 (đề bài) + VS Code* | • **Cấp 1 — Bắt buộc (100% lớp phải xong · ~12'):**<br>  - **Bài 1A:** Điền 3 chỗ trống (K–Đ–C) in `2, 4, 6, 8, 10` & sửa 1 đoạn code thiếu `i += 1` (có Starter Code sẵn, xóa tâm lý sợ màn hình trắng).<br>  - **Bài 1B:** Nhập điểm `0–10`, sai thì thông báo và bắt nhập lại đến khi hợp lệ.<br>• **Cấp 2 — Chuẩn kiểm tra Bài 8 (Mục tiêu đa số lớp · ~13'):**<br>  - **Bài 2:** Máy tính cộng dồn — nhập số liên tục, nhập `0` thì dừng bằng `while True:` + `break` và in tổng.<br>• **Cấp 3 — Mở rộng cho 2–3 bạn giỏi (làm song song):**<br>  - **Bài 3:** Khóa thẻ ATM tối đa 3 lần sai PIN.<br>  - **Bài 4:** Đếm số chữ số của số nguyên dương (`// 10`).<br>  - **Bài 5:** Game Đoán số bí mật (`random` + `continue`).<br>• **Điều phối lớp (8' cuối chữa chung):** 5' đầu check 100% xong Bài 1A → 20' ngồi kèm sát nhóm yếu ở Bài 1B & Bài 2 (bạn giỏi xong sớm có thể sang hỗ trợ bạn kế bên soi `:`, thụt lề, `int()`, *chỉ tay không gõ hộ*) → 8' cuối chiếu Bài 1B & Bài 2 sửa lỗi chung. |
+| **95' – 110'** *(15')* | **HĐ6: Trắc nghiệm phản xạ trên Wayground**<br>*🎮 Wayground (`Trac_Nghiem_Bai_7_Wayground.pdf`) + 📺 TV Mode* | • **7' đầu:** Học sinh tham gia làm bộ **12 câu trắc nghiệm trên Wayground** (upload sẵn từ file `Trac_Nghiem_Bai_7_Wayground.pdf`). Nhắc nhóm yếu chắc chắn hoàn thành tốt **Câu 1–8 (Cốt lõi)**; nhóm giỏi ăn điểm tiếp **Câu 9–12 (Nâng cao)**.<br>• **8' sau:** Thầy xem thống kê câu sai nhiều trên Wayground và bật TV Mode chữa ngay 4 bẫy kinh điển: ① Quên tăng biến → lặp vô hạn · ② Quên `int(input())` (`"0" != 0`) · ③ Phân biệt `for` vs `while` · ④ `break` vs `continue`. |
+| **110' – 120'** *(10')* | **HĐ7: Tổng kết & Bàn đạp sang Bài 8 (Giải quyết vấn đề + Ôn kiểm tra)**<br>*📺 TV Mode · Cuối Tab 1* | • **Chốt "Bảng chọn lệnh trong phòng thi" (Bài 1 → Bài 7):**<br>  - Rẽ nhánh 1 lần → `if / elif / else`<br>  - Lặp biết trước số lần (`1→n`) → `for`<br>  - Lặp chưa biết trước số lần (*đến khi đúng / nhập 0 dừng*) → `while`<br>• **Chốt 5 lỗi mất điểm kinh điển:** quên dấu `:`, sai thụt lề, quên `int()`, quên cập nhật biến `while`, đặt `tong = 0` vào trong vòng lặp.<br>• **Giao BTVN chuẩn bị Bài 8** (bên dưới). |
+
+---
+
+## IV. 4 MẸO VẬN HÀNH HÌNH THỨC DẠY MỚI CHO LỚP YẾU
+
+1. **Quy tắc "Gập màn hình 50%" khi giảng TV Mode:** Ở HĐ1, HĐ2, HĐ4, nhắc HS bỏ tay khỏi bàn phím để không xảy ra tình trạng thầy giảng phần mới mà 5–6 bạn vẫn đang loay hoay gõ dở bài cũ.
+2. **Thống nhất 1 môi trường duy nhất là VS Code:** Tạo sẵn 1 file `bai7.py` trên Desktop; bài nào làm xong có thể comment `#` hoặc viết nối tiếp bên dưới, tránh tạo quá nhiều file làm HS yếu rối.
+3. **Dùng Starter Code (điền khuyết) làm đường băng:** Cho cả lớp chạy thành công Bài 1A trong 5 phút đầu giờ thực hành giúp giải tỏa tâm lý sợ code ở nhóm yếu.
+4. **Dùng đồng hồ đếm ngược trên thanh topbar web (`⏱ 120:00`):** Canh giờ từng chặng nhỏ (đặc biệt chặng thực hành 33') để luôn đủ thời gian chơi Wayground và chốt bảng ôn thi Bài 8.
+
+---
+
+## V. NỘI DUNG TRỌNG TÂM & 5 LỖI MẤT ĐIỂM KINH ĐIỂN
+
+1. **Công thức 3 mảnh ghép K–Đ–C:** Khởi tạo trước `while` → Điều kiện sau `while` (nhớ dấu `:`) → Cập nhật biến trong thân `while`.
+2. **`while True:` + `break`:** Tạo vòng lặp chạy liên tục và thoát ra ngay khi gặp điều kiện `if ...: break`.
+3. **`break` vs `continue`:** `break` thoát **hẳn** vòng lặp; `continue` bỏ qua **lượt hiện tại** và quay lên kiểm tra lại điều kiện (phải cập nhật biến trước `continue`).
+
+| Lỗi mất điểm | Ví dụ sai | Cách sửa đúng |
+| :--- | :--- | :--- |
+| Quên cập nhật biến | `while i <= 5: print(i)` | Thêm `i += 1` trong thân `while` (bấm `Ctrl + C` để ngắt) |
+| Quên ép kiểu `int()` | `n = input()` rồi `while n != 0:` | Bọc `n = int(input())` |
+| Đặt `tong = 0` trong `while` | `while True: tong = 0; ...` | Đưa `tong = 0` lên **trước** `while` |
+| Quên `:` hoặc sai thụt lề | `while i < 5` | Thêm `:` và thụt lề đều 4 dấu cách |
+| Gọi `continue` trước `i += 1` | `if i == 3: continue` rồi mới `i += 1` | Đưa `i += 1` lên **trước** `continue` |
+
+---
+
+## VI. BÀI TẬP VỀ NHÀ (CHUẨN BỊ BÀI 8 — ÔN TẬP KIỂM TRA)
+
+1. *(Bắt buộc)* Dùng `while` in tất cả các số từ `1` đến `n` (với `n` nhập từ bàn phím).
+2. *(Bắt buộc)* Viết chương trình tính tổng các số nguyên nhập từ bàn phím; khi người dùng nhập `-1` thì dừng (không cộng `-1` vào tổng) và in kết quả.
+3. *(Tự chọn — Bạn giỏi)* Viết chương trình nhập mật khẩu `"PTB30"`, cho phép tối đa 3 lần nhập; đúng thì in `"Mo cua thanh cong"`, sai hết 3 lần thì in `"Bi khoa!"`.

@@ -84,18 +84,19 @@
          TAB 1: LÝ THUYẾT & TRỌNG TÂM
          ========================================================================= -->
     <div id="pane-theory" class="tab-pane active">
-      <!-- PTB-GOALS: nguyên văn từ SYLLABUS.md (MindX, Ver: 2024), Buổi 7 -->
+      <!-- PTB-GOALS: tinh gọn theo kế hoạch lớp TT-C4K-PTB30 (bỏ while lồng nhau) -->
       <section class="ptb-goals" aria-label="Mục tiêu buổi học">
         <div class="ptb-goals-h"><h3>🎯 Mục tiêu buổi học</h3><small>Theo syllabus PTB · Buổi 7: Vòng lặp vô hạn: Lặp đến khi nào?</small></div>
-        <ul><li>Nhận biết tính chất của vòng lặp vô hạn.</li><li>Trình bày và áp dụng vòng lặp <code>while</code> để thực hiện một chuỗi lặp lại dựa trên một điều kiện.</li><li>Thực hành sử dụng vòng lặp <code>while</code> lồng nhau để xử lý các tình huống phức tạp.</li><li>Áp dụng kiến thức để xây dựng thuật toán và vẽ sơ đồ khối cho vòng lặp vô hạn.</li></ul>
+        <ul><li>Nhận biết tính chất của vòng lặp vô hạn và cách thoát khẩn cấp bằng <code>Ctrl + C</code> trên Terminal VS Code.</li><li>Trình bày và áp dụng vòng lặp <code>while</code> (3 mảnh ghép K–Đ–C) để thực hiện chuỗi lặp dựa trên một điều kiện.</li><li>Sử dụng <code>break</code> (và hiểu tác dụng <code>continue</code>) để điều khiển luồng vòng lặp an toàn.</li><li>Áp dụng kiến thức để đọc/vẽ sơ đồ khối và giải bài toán nhập lại hợp lệ, cộng dồn dừng khi gặp điều kiện.</li></ul>
+        <p style="font-size:12.5px; color:#475569; margin:6px 0 8px;"><em>Lưu ý phạm vi lớp: Đã tinh gọn bỏ phần <code>while</code> lồng nhau để cả lớp nắm thật vững nền tảng chuẩn bị ôn kiểm tra Bài 8.</em></p>
         <div class="ptb-slo">Chuẩn đầu ra (LOs): <span>SLO.I.1</span><span>SLO.I.2</span><span>SLO.I.3</span><span>SLO.III.1</span><span>SLO.IV.1</span><span>SLO.V.1</span></div>
       </section>
 
       <!-- PTB-ROADMAP -->
       <div class="ptb-roadmap" aria-label="Liên kết kiến thức giữa các bài">
-        <div class="ptb-rm-col ptb-rm-prev"><h4>⬅ Nhớ lại từ <a href="../LESSON 6/index.html">Bài 6</a></h4><p><code>for</code> lặp đúng số lần đã biết nhờ <code>range()</code>.</p><details><summary>Câu hỏi khởi động</summary><p><strong><code>range(1, 4)</code> tạo ra những số nào?</strong></p><p><code>1, 2, 3</code> (không lấy số dừng).</p></details></div>
-        <div class="ptb-rm-col ptb-rm-now"><h4>🎯 Hôm nay học</h4><ul><li>Khi nào dùng <code>while</code> thay cho <code>for</code></li><li>Ba mảnh ghép của <code>while</code>: khởi tạo, điều kiện, cập nhật</li><li><code>break</code> và <code>continue</code></li></ul></div>
-        <div class="ptb-rm-col ptb-rm-next"><h4>➡ <a href="../LESSON 8/index.html">Bài 8</a> sẽ dùng</h4><p>Tổng hợp vòng lặp và rẽ nhánh để giải một dự án lớn: Sinh tồn trên hoang đảo.</p></div>
+        <div class="ptb-rm-col ptb-rm-prev"><h4>⬅ Nhớ lại từ <a href="../LESSON 6/index.html">Bài 6</a></h4><p><code>for</code> lặp đúng số lần đã biết nhờ <code>range()</code>.</p><details><summary>Câu hỏi khởi động</summary><p><strong><code>range(1, 5)</code> tạo ra những số nào?</strong></p><p><code>1, 2, 3, 4</code> (không lấy số dừng). Muốn in <code>"MindX"</code> 5 lần dùng <code>for</code>.</p></details></div>
+        <div class="ptb-rm-col ptb-rm-now"><h4>🎯 Hôm nay học</h4><ul><li>Khi nào dùng <code>while</code> thay cho <code>for</code></li><li>3 mảnh ghép K–Đ–C: Khởi tạo, Điều kiện, Cập nhật</li><li><code>while True:</code> + <code>break</code> (và hiểu nhanh <code>continue</code>)</li></ul></div>
+        <div class="ptb-rm-col ptb-rm-next"><h4>➡ <a href="../LESSON 8/index.html">Bài 8</a> sẽ dùng</h4><p>Giải quyết vấn đề &amp; Ôn tập kiểm tra: kết hợp biến, <code>if</code>, <code>for</code>, <code>while</code> vào bài toán tổng hợp.</p></div>
       </div>
 
 
@@ -171,26 +172,34 @@
 
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title"><span class="icon-box">🧬</span> 2. Cấu Trúc 3 Mảnh Ghép Của while &amp; Sơ Đồ Khối</h2>
+          <h2 class="card-title"><span class="icon-box">🧬</span> 2. Cấu Trúc 3 Mảnh Ghép Của while (K–Đ–C) &amp; Sơ Đồ Khối</h2>
         </div>
-        <p>Hãy tưởng tượng <code>while</code> giống như việc <strong>chạy quanh sân trường</strong>: trước mỗi vòng chạy, thầy kiểm tra <em>"Đã đủ sức / chưa nghe tiếng còi chưa?"</em> — còn đúng thì chạy tiếp, sai thì dừng lại.</p>
+        <p>Hãy tưởng tượng <code>while</code> giống như việc <strong>chạy quanh sân trường</strong>: trước mỗi vòng chạy, thầy kiểm tra <em>"Đã đủ sức / chưa nghe tiếng còi chưa?"</em> — còn đúng thì chạy tiếp, sai thì dừng lại. So sánh ngay với <code>for</code> của Bài 6 để thấy <strong>3 mảnh ghép K–Đ–C</strong>:</p>
+
+        <div class="grid-2" style="margin-top:14px; align-items:start;">
+          <div class="code-box" style="margin:0;">
+            <div class="code-header"><span>bai6_for.py (Biết trước 5 lần)</span><button class="btn-copy" data-target="th-cmp-for">Sao chép</button></div>
+            <div class="code-editor-area"><textarea id="th-cmp-for" readonly style="min-height:110px;"># for tự gom 3 phần vào range(1, 6)
+for i in range(1, 6):
+    print(i)
+print("Xong!")</textarea></div>
+          </div>
+          <div class="code-box" style="margin:0;">
+            <div class="code-header"><span>bai7_while_KDC.py (Tự viết đủ 3 mảnh)</span><button class="btn-copy" data-target="th-while-3">Sao chép</button></div>
+            <div class="code-editor-area"><textarea id="th-while-3" readonly style="min-height:135px;">i = 1                # (K) KHỞI TẠO biến điều kiện
+while i <= 5:        # (Đ) ĐIỀU KIỆN lặp (nhớ dấu :)
+    print(i)         #     Thân vòng lặp (thụt 4 dấu cách)
+    i += 1           # (C) CẬP NHẬT biến để tiến tới dừng!
+print("Xong!")</textarea></div>
+          </div>
+        </div>
 
         <div class="grid-2" style="margin-top:16px; align-items:start;">
-          <div>
-            <div class="code-box" style="margin:0;">
-              <div class="code-header"><span>ba_manh_ghep_while.py</span><button class="btn-copy" data-target="th-while-3">Sao chép</button></div>
-              <div class="code-editor-area"><textarea id="th-while-3" readonly style="min-height:150px;">i = 1                # 1. KHỞI TẠO biến điều kiện
-while i <= 5:        # 2. ĐIỀU KIỆN lặp (giống if, nhớ dấu :)
-    print(i)         #    Thân vòng lặp (thụt lề 4 dấu cách)
-    i += 1           # 3. CẬP NHẬT biến để tiến tới lúc dừng!
-print("Xong!")</textarea></div>
-            </div>
-            <div class="alert alert-danger" style="margin-top:14px;">
-              <span>🚨</span>
-              <div>
-                <strong>Bẫy Vòng Lặp Vô Hạn (Infinite Loop):</strong><br>
-                Nếu quên dòng <code>i += 1</code>, biến <code>i</code> mãi mãi bằng <code>1 &lt;= 5</code> → chương trình chạy mãi không bao giờ dừng! Khi lỡ chạy nhầm trên Terminal, hãy bấm ngay tổ hợp phím cứu hộ <kbd style="background:#fee2e2; padding:2px 6px; border-radius:4px; font-weight:800;">Ctrl + C</kbd> để ngắt!
-              </div>
+          <div class="alert alert-danger" style="margin:0;">
+            <span>🚨</span>
+            <div>
+              <strong>Bẫy Vòng Lặp Vô Hạn (Infinite Loop):</strong><br>
+              Nếu quên mảnh <strong>(C) <code>i += 1</code></strong>, biến <code>i</code> mãi mãi bằng <code>1 &lt;= 5</code> → màn hình chạy số <code>1</code> không bao giờ dừng! Khi lỡ chạy nhầm trong <strong>Terminal của VS Code</strong>, bấm chuột vào khung Terminal và nhấn ngay tổ hợp phím cứu hộ <kbd style="background:#fee2e2; padding:2px 6px; border-radius:4px; font-weight:800;">Ctrl + C</kbd> để ngắt!
             </div>
           </div>
 
@@ -216,26 +225,52 @@ print("Xong!")</textarea></div>
 
       <div class="card">
         <div class="card-header">
+          <h2 class="card-title"><span class="icon-box">⌨️</span> Gõ Cùng Thầy Trên VS Code (Bước Đệm Thực Hành)</h2>
+          <span style="font-size:12px; background:#dcfce7; color:#166534; padding:4px 10px; border-radius:20px; font-weight:600;">14 phút · We Do</span>
+        </div>
+        <p style="font-size:14px; color:#475569;">Mở <code>bai7.py</code> trong <strong>VS Code</strong> và gõ cùng thầy 2 bài mẫu ngắn này trước khi học lệnh <code>break</code>:</p>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="code-box" style="margin:0;">
+            <div class="code-header"><span>mau_a_dem_1_den_5.py (Thử sửa thành 10)</span><button class="btn-copy" data-target="th-wedo-a">Sao chép</button></div>
+            <div class="code-editor-area"><textarea id="th-wedo-a" readonly style="min-height:115px;">i = 1
+while i <= 5:
+    print(i)
+    i += 1</textarea></div>
+          </div>
+          <div class="code-box" style="margin:0;">
+            <div class="code-header"><span>mau_b_mat_khau_co_ban.py (Dạng thuần)</span><button class="btn-copy" data-target="th-wedo-b">Sao chép</button></div>
+            <div class="code-editor-area"><textarea id="th-wedo-b" readonly style="min-height:125px;">mk = input("Nhập mật khẩu: ")
+while mk != "1234":
+    print("Sai rồi, nhập lại!")
+    mk = input("Nhập mật khẩu: ")
+print("Mở khóa thành công!")</textarea></div>
+          </div>
+        </div>
+        <p style="font-size:13px; color:#64748b; margin-top:10px;">💡 <em>Nhận xét từ Bài mẫu B:</em> Phải gõ <code>mk = input(...)</code> tận 2 lần (trước <code>while</code> và cuối thân <code>while</code>). Để chỉ viết <code>input()</code> đúng <strong>1 lần</strong>, ta dùng cửa thoát hiểm <code>break</code> bên dưới!</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
           <h2 class="card-title"><span class="icon-box">🚦</span> 3. Hai Lệnh Điều Khiển Luồng: break &amp; continue</h2>
         </div>
         <div class="grid-3">
           <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:var(--radius-md); padding:16px;">
-            <h4 style="color:#991b1b; font-weight:800; margin-bottom:6px;">🛑 <code>break</code> (Thoát Khẩn Cấp)</h4>
+            <h4 style="color:#991b1b; font-weight:800; margin-bottom:6px;">🛑 <code>break</code> (Thoát Khẩn Cấp) · <small>Trọng tâm thi</small></h4>
             <p style="font-size:13.5px; color:#7f1d1d;">Chấm dứt <strong>ngay lập tức toàn bộ</strong> vòng lặp đang chứa nó và nhảy xuống dòng code đầu tiên sau vòng lặp.</p>
           </div>
           <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:var(--radius-md); padding:16px;">
-            <h4 style="color:#92400e; font-weight:800; margin-bottom:6px;">⏭️ <code>continue</code> (Bỏ Qua Lượt Này)</h4>
+            <h4 style="color:#92400e; font-weight:800; margin-bottom:6px;">⏭️ <code>continue</code> (Bỏ Qua Lượt Này) · <small>Đọc hiểu</small></h4>
             <p style="font-size:13.5px; color:#78350f;">Bỏ qua các dòng code còn lại ở lượt hiện tại và <strong>nhảy thẳng lên đầu vòng lặp</strong> kiểm tra điều kiện cho lượt tiếp theo.</p>
           </div>
           <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:var(--radius-md); padding:16px;">
             <h4 style="color:#166534; font-weight:800; margin-bottom:6px;">🎮 Mẫu <code>while True:</code> + <code>break</code></h4>
-            <p style="font-size:13.5px; color:#14532d;">Tạo vòng lặp chạy mãi cho tới khi gặp điều kiện thắng/thoát hợp lệ mới gọi <code>break</code>. Cực phổ biến cho menu &amp; game!</p>
+            <p style="font-size:13.5px; color:#14532d;">Tạo vòng lặp chạy mãi cho tới khi gặp điều kiện đúng/thoát hợp lệ mới gọi <code>break</code> — chỉ cần viết <code>input()</code> 1 lần!</p>
           </div>
         </div>
 
         <div class="grid-2" style="margin-top:16px;">
           <div class="code-box" style="margin:0;">
-            <div class="code-header"><span>vi_du_break.py (Login)</span><button class="btn-copy" data-target="th-brk">Sao chép</button></div>
+            <div class="code-header"><span>vi_du_break.py (Login gọn hơn)</span><button class="btn-copy" data-target="th-brk">Sao chép</button></div>
             <div class="code-editor-area"><textarea id="th-brk" readonly style="min-height:130px;">while True:
     mk = input("Nhập mật khẩu: ")
     if mk == "Mindx2026":
@@ -289,15 +324,27 @@ while i &lt; 5:
       </div>
 
       <!-- Bridge -->
-      
       <div style="background:linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border:2px dashed #0284c7; border-radius:var(--radius-lg); padding:20px;">
-        <h3 style="color:#0369a1; font-weight:800; font-size:16px; margin-bottom:8px;">🌉 Cầu Nối Tư Duy Sang Bài 8: Kết Hợp Toàn Bộ Vũ Khí Vào Dự Án Lớn</h3>
-        <p style="color:#0c4a6e; font-size:14px; line-height:1.6;">
-          Đến hết Bài 7, em đã có trong tay đủ bộ công cụ lập trình cấu trúc: <strong>Biến (B1) + Ép kiểu (B2) + Toán tử (B3) + Câu điều kiện (B4) + Vòng lặp <code>for</code> (B6) + <code>while True</code> &amp; <code>break</code> (B7)</strong>!
-        </p>
-        <p style="color:#0c4a6e; font-size:14px; line-height:1.6; margin-top:6px;">
-          Ở <strong>Bài 8: Lập Trình Giải Quyết Vấn Đề</strong>, chúng ta sẽ đóng vai kỹ sư phần mềm xây dựng một tựa game hoàn chỉnh: <strong>Sinh Tồn Trên Hoang Đảo</strong>!
-        </p>
+        <h3 style="color:#0369a1; font-weight:800; font-size:16px; margin-bottom:10px;">🌉 Cầu Nối Sang Bài 8: Giải Quyết Vấn Đề &amp; Ôn Tập Kiểm Tra</h3>
+        <div class="grid-2" style="gap:14px;">
+          <div style="background:white; border:1px solid #bae6fd; border-radius:10px; padding:14px;">
+            <h4 style="color:#0369a1; font-size:14px; font-weight:800; margin-bottom:6px;">🧭 Bảng chọn nhanh trong phòng thi</h4>
+            <ul style="padding-left:18px; font-size:13.5px; line-height:1.65; color:#0c4a6e;">
+              <li>Rẽ nhánh 1 lần → <code>if / elif / else</code></li>
+              <li>Lặp <strong>biết trước</strong> số lần (<code>1 → n</code>) → <code>for</code></li>
+              <li>Lặp <strong>chưa biết</strong> số lần (nhập đến khi đúng / nhập <code>0</code> dừng) → <code>while</code></li>
+            </ul>
+          </div>
+          <div style="background:white; border:1px solid #fecaca; border-radius:10px; padding:14px;">
+            <h4 style="color:#b91c1c; font-size:14px; font-weight:800; margin-bottom:6px;">⚠️ 5 lỗi mất điểm kinh điển</h4>
+            <ul style="padding-left:18px; font-size:13.5px; line-height:1.65; color:#7f1d1d;">
+              <li>Quên dấu <code>:</code> hoặc thụt lề sai 4 dấu cách</li>
+              <li>Quên <code>int(input())</code> khi so sánh với số</li>
+              <li>Quên cập nhật biến trong <code>while</code> (treo máy → bấm <code>Ctrl + C</code>)</li>
+              <li>Đặt <code>tong = 0</code> vào bên trong vòng lặp</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -370,32 +417,31 @@ while i &lt; 5:
       <!-- Skulpt Code Lab -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title"><span class="icon-box">▶️</span> Code Lab: Thực Hành While Trên Trình Duyệt</h2>
+          <h2 class="card-title"><span class="icon-box">▶️</span> Code Lab: Chạy Nhanh Trên Trình Duyệt (Tham Khảo)</h2>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-copy" style="background:#e2e8f0; color:#334155;" onclick="loadL7(1)">Nhập đến -1</button>
-            <button type="button" class="btn-copy" style="background:#e2e8f0; color:#334155;" onclick="loadL7(2)">Kiểm tra mật khẩu</button>
-            <button type="button" class="btn-copy" style="background:#e2e8f0; color:#334155;" onclick="loadL7(3)">Demo break / continue</button>
-            <button type="button" class="btn-copy" style="background:#e2e8f0; color:#334155;" onclick="loadL7(4)">While lồng nhau</button>
+            <button type="button" class="btn-copy" style="background:#e2e8f0; color:#334155;" onclick="loadL7(1)">1. Đếm 1 → 5 (K–Đ–C)</button>
+            <button type="button" class="btn-copy" style="background:#e2e8f0; color:#334155;" onclick="loadL7(2)">2. Mật khẩu cơ bản</button>
+            <button type="button" class="btn-copy" style="background:#e2e8f0; color:#334155;" onclick="loadL7(3)">3. Cộng dồn nhập 0 dừng</button>
+            <button type="button" class="btn-copy" style="background:#e2e8f0; color:#334155;" onclick="loadL7(4)">4. Demo break / continue</button>
           </div>
         </div>
+        <p style="font-size:13px; color:#64748b; margin-bottom:10px;">💻 <em>Trên lớp các em gõ trực tiếp trong <strong>VS Code</strong>; khung này dùng để chạy thử nhanh hoặc tự ôn ở nhà.</em></p>
         <div class="code-box">
           <div class="code-header">
             <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
-            <span id="l7-title">nhap_den_am_1.py</span>
+            <span id="l7-title">dem_1_den_5.py</span>
             <div class="code-actions">
               <button type="button" class="btn-run" onclick="runPythonCode('lesson7-editor', 'lesson7-terminal')">▶ Chạy Code</button>
               <button type="button" class="btn-copy" data-target="lesson7-editor">Sao chép</button>
             </div>
           </div>
           <div class="code-editor-area">
-            <textarea id="lesson7-editor" style="min-height:170px;"># Nhập các số cho đến khi nhập -1 thì dừng và in tổng
-tong = 0
-while True:
-    n = int(input("Nhập số (-1 để dừng): "))
-    if n == -1:
-        break
-    tong += n
-print("Tổng các số đã nhập là:", tong)</textarea>
+            <textarea id="lesson7-editor" style="min-height:170px;"># 3 mảnh ghép K - Đ - C: in từ 1 đến 5
+i = 1
+while i <= 5:
+    print(i)
+    i += 1
+print("Xong!")</textarea>
           </div>
           <div class="terminal-output" id="lesson7-terminal"><span class="prompt-sign">terminal &gt;</span> Bấm [▶ Chạy Code] để thực thi chương trình...</div>
         </div>
@@ -404,14 +450,15 @@ print("Tổng các số đã nhập là:", tong)</textarea>
     </div>
 
     <!-- =========================================================================
-         TAB 3: TRẮC NGHIỆM (12 CÂU)
+         TAB 3: TRẮC NGHIỆM (12 CÂU · ĐỒNG BỘ FILE PDF WAYGROUND)
          ========================================================================= -->
     <div id="pane-quiz" class="tab-pane" hidden>
       <div class="quiz-container">
         <div class="quiz-score-banner">
           <div>
             <h3 style="font-size:20px; font-weight:800; margin-bottom:4px;">🎯 Thử Thách Trắc Nghiệm Bài 7</h3>
-            <p style="font-size:13.5px; opacity:0.9;">12 câu hỏi kiểm tra vòng lặp while, break, continue và bẫy lặp vô hạn</p>
+            <p style="font-size:13.5px; opacity:0.9;">Câu 1–8: Cốt lõi (Cả lớp) · Câu 9–12: ⭐ Nâng cao · Đồng bộ 100% file PDF Wayground</p>
+            <p style="margin-top:8px;"><a href="./Trac_Nghiem_Bai_7_Wayground.pdf" target="_blank" rel="noopener" style="display:inline-block; background:rgba(255,255,255,0.18); color:white; padding:5px 12px; border-radius:8px; font-size:12.5px; font-weight:700; text-decoration:none; border:1px solid rgba(255,255,255,0.35);">📄 Tải PDF Trắc Nghiệm (Upload Wayground)</a></p>
           </div>
           <div>
             <span style="font-size:14px; opacity:0.9;">Điểm của em: </span>
@@ -420,19 +467,19 @@ print("Tổng các số đã nhập là:", tong)</textarea>
         </div>
 
         <div class="quiz-card" id="l7q1">
-          <div class="quiz-q-num">Câu 1</div>
+          <div class="quiz-q-num">Câu 1 · Cốt lõi</div>
           <div class="quiz-q-text">Khi nào nên chọn vòng lặp <code>while</code> thay cho vòng lặp <code>for</code>?</div>
           <div class="quiz-options">
             <label class="quiz-option" onclick="selectQuizOption('l7q1', 0, false, 'Biết trước lặp đúng 10 lần nên dùng for i in range(10).')"><input type="radio" name="l7q1"><span>A. Khi biết chính xác cần lặp đúng 10 lần</span></label>
             <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q1', 1, true, 'Chính xác! while dùng khi chưa biết trước số lần lặp mà lặp dựa trên một điều kiện (vd: nhập đến khi đúng).')"><input type="radio" name="l7q1"><span>B. Khi chưa biết trước số lần lặp, chỉ biết điều kiện để tiếp tục/dừng</span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q1', 2, false, 'for chạy nhanh và gọn hơn khi duyệt dãy số.')"><input type="radio" name="l7q1"><span>C. Khi chỉ muốn duyệt từ 1 đến 100</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q1', 2, false, 'for chạy gọn hơn khi duyệt dãy số từ 1 đến 100.')"><input type="radio" name="l7q1"><span>C. Khi chỉ muốn duyệt từ 1 đến 100</span></label>
             <label class="quiz-option" onclick="selectQuizOption('l7q1', 3, false, 'Cả for và while đều hỗ trợ biểu thức điều kiện bên trong.')"><input type="radio" name="l7q1"><span>D. Khi chương trình không có biến nào</span></label>
           </div>
           <div class="quiz-feedback"></div>
         </div>
 
         <div class="quiz-card" id="l7q2">
-          <div class="quiz-q-num">Câu 2</div>
+          <div class="quiz-q-num">Câu 2 · Cốt lõi</div>
           <div class="quiz-q-text">Vòng lặp <code>while &lt;điều_kiện&gt;:</code> sẽ dừng lại khi nào?</div>
           <div class="quiz-options">
             <label class="quiz-option" onclick="selectQuizOption('l7q2', 0, false, 'Nếu điều kiện vẫn True thì vòng lặp tiếp tục chạy.')"><input type="radio" name="l7q2"><span>A. Khi điều kiện trở thành <code>True</code></span></label>
@@ -444,7 +491,7 @@ print("Tổng các số đã nhập là:", tong)</textarea>
         </div>
 
         <div class="quiz-card" id="l7q3">
-          <div class="quiz-q-num">Câu 3</div>
+          <div class="quiz-q-num">Câu 3 · Cốt lõi</div>
           <div class="quiz-q-text">Điều gì xảy ra khi chạy đoạn code sau?</div>
           <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">i = 1
 while i &lt;= 5:
@@ -452,54 +499,81 @@ while i &lt;= 5:
           <div class="quiz-options">
             <label class="quiz-option" onclick="selectQuizOption('l7q3', 0, false, 'i không hề được tăng nên không bao giờ tới 5.')"><input type="radio" name="l7q3"><span>A. In từ 1 đến 5 rồi dừng</span></label>
             <label class="quiz-option" onclick="selectQuizOption('l7q3', 1, false, '1 <= 5 là True nên vẫn vào thân vòng lặp.')"><input type="radio" name="l7q3"><span>B. Không in gì cả</span></label>
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q3', 2, true, 'Chuẩn xác! Thiếu câu lệnh cập nhật i += 1 nên i mãi bằng 1 <= 5 -> in số 1 vô hạn!')"><input type="radio" name="l7q3"><span>C. Lặp vô hạn, in số <code>1</code> mãi mãi</span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q3', 2, true, 'Chuẩn xác! Thiếu mảnh Cập nhật i += 1 nên i mãi bằng 1 <= 5 -> in số 1 vô hạn!')"><input type="radio" name="l7q3"><span>C. Lặp vô hạn, in số <code>1</code> mãi mãi</span></label>
             <label class="quiz-option" onclick="selectQuizOption('l7q3', 3, false, 'Không báo lỗi cú pháp SyntaxError.')"><input type="radio" name="l7q3"><span>D. Báo lỗi SyntaxError</span></label>
           </div>
           <div class="quiz-feedback"></div>
         </div>
 
         <div class="quiz-card" id="l7q4">
-          <div class="quiz-q-num">Câu 4</div>
-          <div class="quiz-q-text">Tổ hợp phím nào trên Terminal dùng để ngắt khẩn cấp một vòng lặp đang chạy vô hạn?</div>
+          <div class="quiz-q-num">Câu 4 · Cốt lõi</div>
+          <div class="quiz-q-text">Tổ hợp phím nào trên Terminal của VS Code dùng để ngắt khẩn cấp một vòng lặp đang chạy vô hạn?</div>
           <div class="quiz-options">
             <label class="quiz-option" onclick="selectQuizOption('l7q4', 0, false, 'Ctrl + S là lưu file trong VS Code.')"><input type="radio" name="l7q4"><span>A. <code>Ctrl + S</code></span></label>
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q4', 1, true, 'Đúng! Ctrl + C gửi tín hiệu KeyboardInterrupt để dừng chương trình đang kẹt.')"><input type="radio" name="l7q4"><span>B. <code>Ctrl + C</code></span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q4', 1, true, 'Đúng! Ctrl + C gửi tín hiệu ngắt để dừng ngay chương trình đang kẹt lặp vô hạn.')"><input type="radio" name="l7q4"><span>B. <code>Ctrl + C</code></span></label>
             <label class="quiz-option" onclick="selectQuizOption('l7q4', 2, false, 'Ctrl + Z là hoàn tác (Undo) khi gõ văn bản.')"><input type="radio" name="l7q4"><span>C. <code>Ctrl + Z</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q4', 3, false, 'Tab dùng để thụt lề.')"><input type="radio" name="l7q4"><span>D. <code>Ctrl + Tab</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q4', 3, false, 'Ctrl + Tab dùng để chuyển tab.')"><input type="radio" name="l7q4"><span>D. <code>Ctrl + Tab</code></span></label>
           </div>
           <div class="quiz-feedback"></div>
         </div>
 
         <div class="quiz-card" id="l7q5">
-          <div class="quiz-q-num">Câu 5</div>
-          <div class="quiz-q-text">Lệnh <code>break</code> bên trong vòng lặp có tác dụng gì?</div>
+          <div class="quiz-q-num">Câu 5 · Cốt lõi</div>
+          <div class="quiz-q-text">Vòng lặp dưới đây chạy bao nhiêu lần?</div>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">x = 10
+while x &lt; 5:
+    print(x)
+    x += 1</pre>
           <div class="quiz-options">
-            <label class="quiz-option" onclick="selectQuizOption('l7q5', 0, false, 'Đó là tác dụng của continue.')"><input type="radio" name="l7q5"><span>A. Bỏ qua lượt hiện tại và chuyển sang lượt tiếp theo</span></label>
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q5', 1, true, 'Chính xác! break lập tức thoát khỏi vòng lặp hiện tại.')"><input type="radio" name="l7q5"><span>B. Thoát hẳn khỏi vòng lặp ngay lập tức</span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q5', 2, false, 'break không dừng trong 1 giây (đó là time.sleep).')"><input type="radio" name="l7q5"><span>C. Tạm nghỉ 1 giây rồi chạy tiếp</span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q5', 3, false, 'break không đặt lại biến đếm.')"><input type="radio" name="l7q5"><span>D. Đặt lại biến đếm về 0</span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q5', 0, true, 'Đúng! Ngay từ đầu 10 < 5 đã là False -> while kiểm tra trước khi chạy nên lặp 0 lần.')"><input type="radio" name="l7q5"><span>A. 0 lần</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q5', 1, false, 'Điều kiện sai ngay từ lần kiểm tra đầu tiên.')"><input type="radio" name="l7q5"><span>B. 1 lần</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q5', 2, false, 'Không phải 5 lần.')"><input type="radio" name="l7q5"><span>C. 5 lần</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q5', 3, false, 'Điều kiện False ngay lập tức nên không lặp vô hạn.')"><input type="radio" name="l7q5"><span>D. Lặp vô hạn</span></label>
           </div>
           <div class="quiz-feedback"></div>
         </div>
 
         <div class="quiz-card" id="l7q6">
-          <div class="quiz-q-num">Câu 6</div>
-          <div class="quiz-q-text">Chương trình sau in ra những số nào (trên các dòng)?</div>
-          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">for i in range(1, 6):
-    if i == 3:
-        continue
-    print(i)</pre>
+          <div class="quiz-q-num">Câu 6 · Cốt lõi</div>
+          <div class="quiz-q-text">Lệnh <code>break</code> bên trong vòng lặp có tác dụng gì?</div>
           <div class="quiz-options">
-            <label class="quiz-option" onclick="selectQuizOption('l7q6', 0, false, 'Đó là nếu dùng break thay cho continue.')"><input type="radio" name="l7q6"><span>A. <code>1, 2</code></span></label>
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q6', 1, true, 'Đúng! Khi i == 3, continue bỏ qua lệnh print(i) ở lượt đó nhưng vẫn chạy tiếp 4 và 5.')"><input type="radio" name="l7q6"><span>B. <code>1, 2, 4, 5</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q6', 2, false, 'Số 3 bị bỏ qua do continue.')"><input type="radio" name="l7q6"><span>C. <code>1, 2, 3, 4, 5</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q6', 3, false, 'Chỉ số 3 bị bỏ qua.')"><input type="radio" name="l7q6"><span>D. <code>3</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q6', 0, false, 'Đó là tác dụng của continue.')"><input type="radio" name="l7q6"><span>A. Bỏ qua lượt hiện tại và chuyển sang lượt tiếp theo</span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q6', 1, true, 'Chính xác! break lập tức thoát hẳn khỏi vòng lặp hiện tại.')"><input type="radio" name="l7q6"><span>B. Thoát hẳn khỏi vòng lặp ngay lập tức</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q6', 2, false, 'break không tạm nghỉ 1 giây.')"><input type="radio" name="l7q6"><span>C. Tạm nghỉ 1 giây rồi chạy tiếp</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q6', 3, false, 'break không đặt lại biến đếm.')"><input type="radio" name="l7q6"><span>D. Đặt lại biến đếm về 0</span></label>
           </div>
           <div class="quiz-feedback"></div>
         </div>
 
         <div class="quiz-card" id="l7q7">
-          <div class="quiz-q-num">Câu 7</div>
+          <div class="quiz-q-num">Câu 7 · Cốt lõi</div>
+          <div class="quiz-q-text">Với cấu trúc <code>while True:</code>, làm sao để chương trình có thể thoát ra an toàn?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q7', 0, true, 'Đúng! Bên trong while True: bắt buộc có điều kiện if dẫn tới break.')"><input type="radio" name="l7q7"><span>A. Kết hợp <code>if &lt;điều_kiện_dừng&gt;: break</code> bên trong vòng lặp</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q7', 1, false, 'continue chỉ quay lại đầu vòng lặp, không thoát ra.')"><input type="radio" name="l7q7"><span>B. Dùng lệnh <code>continue</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q7', 2, false, 'True là hằng số, không tự đổi thành False.')"><input type="radio" name="l7q7"><span>C. Chương trình tự thoát sau 10 giây</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q7', 3, false, 'pass chỉ là lệnh rỗng không làm gì cả.')"><input type="radio" name="l7q7"><span>D. Dùng lệnh <code>pass</code></span></label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card" id="l7q8">
+          <div class="quiz-q-num">Câu 8 · Cốt lõi (Bẫy kiểm tra)</div>
+          <div class="quiz-q-text">Bạn An viết đoạn code sau nhưng khi gõ số <code>0</code> thì vòng lặp vẫn không chịu dừng. Vì sao?</div>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">n = input("Nhập số (0 để dừng): ")
+while n != 0:
+    n = input("Nhập số (0 để dừng): ")</pre>
+          <div class="quiz-options">
+            <label class="quiz-option" onclick="selectQuizOption('l7q8', 0, false, 'Python hỗ trợ phép so sánh != rất bình thường.')"><input type="radio" name="l7q8"><span>A. Python không hiểu dấu <code>!=</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q8', 1, false, 'while hoàn toàn dừng được khi dùng với số 0.')"><input type="radio" name="l7q8"><span>B. Vòng lặp <code>while</code> không dừng được với số <code>0</code></span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q8', 2, true, 'Tuyệt vời! input() trả về chuỗi \"0\" chứ không phải số 0 nên \"0\" != 0 luôn True. Cần bọc int(input(...))!')"><input type="radio" name="l7q8"><span>C. Quên ép kiểu <code>int(...)</code> nên chuỗi <code>"0"</code> luôn khác số <code>0</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q8', 3, false, 'Khối lệnh đã được thụt lề đúng.')"><input type="radio" name="l7q8"><span>D. Thiếu thụt lề ở dòng đầu tiên</span></label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card" id="l7q9">
+          <div class="quiz-q-num">Câu 9 · ⭐ Nâng cao</div>
           <div class="quiz-q-text">Chương trình sau in ra những số nào?</div>
           <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">i = 1
 while i &lt;= 5:
@@ -508,32 +582,16 @@ while i &lt;= 5:
     print(i)
     i += 1</pre>
           <div class="quiz-options">
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q7', 0, true, 'Chính xác! In 1, 2, 3; đến khi i == 4 thì break thoát khỏi vòng lặp trước khi in 4.')"><input type="radio" name="l7q7"><span>A. <code>1, 2, 3</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q7', 1, false, 'if i == 4: break nằm TRƯỚC print(i) nên không in 4.')"><input type="radio" name="l7q7"><span>B. <code>1, 2, 3, 4</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q7', 2, false, 'Số 5 không được chạy tới.')"><input type="radio" name="l7q7"><span>C. <code>1, 2, 3, 5</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q7', 3, false, 'Không bị lặp vô hạn vì i += 1 giúp i tăng tới 4.')"><input type="radio" name="l7q7"><span>D. Lặp vô hạn</span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q9', 0, true, 'Chính xác! In 1, 2, 3; đến khi i == 4 thì break thoát khỏi vòng lặp trước khi in 4.')"><input type="radio" name="l7q9"><span>A. <code>1, 2, 3</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q9', 1, false, 'if i == 4: break nằm TRƯỚC print(i) nên không in 4.')"><input type="radio" name="l7q9"><span>B. <code>1, 2, 3, 4</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q9', 2, false, 'Số 5 không được chạy tới.')"><input type="radio" name="l7q9"><span>C. <code>1, 2, 3, 5</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q9', 3, false, 'Không bị lặp vô hạn vì i += 1 giúp i tăng tới 4.')"><input type="radio" name="l7q9"><span>D. Lặp vô hạn</span></label>
           </div>
           <div class="quiz-feedback"></div>
         </div>
 
-        <div class="quiz-card" id="l7q8">
-          <div class="quiz-q-num">Câu 8</div>
-          <div class="quiz-q-text">Vòng lặp dưới đây chạy bao nhiêu lần?</div>
-          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">x = 10
-while x &lt; 5:
-    print(x)
-    x += 1</pre>
-          <div class="quiz-options">
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q8', 0, true, 'Đúng! Ngay từ đầu 10 < 5 đã là False -> while kiểm tra trước khi chạy nên lặp 0 lần.')"><input type="radio" name="l7q8"><span>A. 0 lần</span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q8', 1, false, 'Điều kiện sai ngay từ lần kiểm tra đầu tiên.')"><input type="radio" name="l7q8"><span>B. 1 lần</span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q8', 2, false, 'Không phải 5 lần.')"><input type="radio" name="l7q8"><span>C. 5 lần</span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q8', 3, false, 'Điều kiện False ngay lập tức nên không lặp vô hạn.')"><input type="radio" name="l7q8"><span>D. Lặp vô hạn</span></label>
-          </div>
-          <div class="quiz-feedback"></div>
-        </div>
-
-        <div class="quiz-card" id="l7q9">
-          <div class="quiz-q-num">Câu 9</div>
+        <div class="quiz-card" id="l7q10">
+          <div class="quiz-q-num">Câu 10 · ⭐ Nâng cao</div>
           <div class="quiz-q-text">Giá trị của biến <code>tong</code> sau khi vòng lặp kết thúc là bao nhiêu?</div>
           <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">tong = 0
 n = 1
@@ -542,16 +600,32 @@ while n &lt; 8:
     n += 2
 print(tong)</pre>
           <div class="quiz-options">
-            <label class="quiz-option" onclick="selectQuizOption('l7q9', 0, false, 'n nhận các giá trị 1, 3, 5, 7 (vì 7 < 8 là True).')"><input type="radio" name="l7q9"><span>A. <code>9</code></span></label>
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q9', 1, true, 'Tuyệt vời! n lần lượt là 1, 3, 5, 7 -> tong = 1 + 3 + 5 + 7 = 16, sau đó n thành 9 >= 8 nên dừng.')"><input type="radio" name="l7q9"><span>B. <code>16</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q9', 2, false, 'n tăng mỗi lần 2 chứ không phải 1.')"><input type="radio" name="l7q9"><span>C. <code>28</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q9', 3, false, '9 là giá trị của n sau khi dừng, không phải tong.')"><input type="radio" name="l7q9"><span>D. <code>25</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q10', 0, false, 'n nhận các giá trị 1, 3, 5, 7 (vì 7 < 8 là True).')"><input type="radio" name="l7q10"><span>A. <code>9</code></span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q10', 1, true, 'Tuyệt vời! n lần lượt là 1, 3, 5, 7 -> tong = 1 + 3 + 5 + 7 = 16, sau đó n thành 9 >= 8 nên dừng.')"><input type="radio" name="l7q10"><span>B. <code>16</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q10', 2, false, 'n tăng mỗi lần 2 chứ không phải 1.')"><input type="radio" name="l7q10"><span>C. <code>28</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q10', 3, false, 'Tổng 1+3+5+7 bằng 16.')"><input type="radio" name="l7q10"><span>D. <code>25</code></span></label>
           </div>
           <div class="quiz-feedback"></div>
         </div>
 
-        <div class="quiz-card" id="l7q10">
-          <div class="quiz-q-num">Câu 10</div>
+        <div class="quiz-card" id="l7q11">
+          <div class="quiz-q-num">Câu 11 · ⭐ Nâng cao</div>
+          <div class="quiz-q-text">Chương trình sau in ra những số nào (trên các dòng)?</div>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i)</pre>
+          <div class="quiz-options">
+            <label class="quiz-option" onclick="selectQuizOption('l7q11', 0, false, 'Đó là nếu dùng break thay cho continue.')"><input type="radio" name="l7q11"><span>A. <code>1, 2</code></span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q11', 1, true, 'Đúng! Khi i == 3, continue bỏ qua lệnh print(i) ở lượt đó nhưng vẫn chạy tiếp 4 và 5.')"><input type="radio" name="l7q11"><span>B. <code>1, 2, 4, 5</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q11', 2, false, 'Số 3 bị bỏ qua do continue.')"><input type="radio" name="l7q11"><span>C. <code>1, 2, 3, 4, 5</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q11', 3, false, 'Chỉ số 3 bị bỏ qua.')"><input type="radio" name="l7q11"><span>D. <code>3</code></span></label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card" id="l7q12">
+          <div class="quiz-q-num">Câu 12 · ⭐ Nâng cao</div>
           <div class="quiz-q-text">Đoạn code sau bị lỗi logic nghiêm trọng gì?</div>
           <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">i = 1
 while i &lt;= 5:
@@ -560,41 +634,10 @@ while i &lt;= 5:
     print(i)
     i += 1</pre>
           <div class="quiz-options">
-            <label class="quiz-option" onclick="selectQuizOption('l7q10', 0, false, '1 và 2 vẫn in ra bình thường.')"><input type="radio" name="l7q10"><span>A. Không in ra số nào</span></label>
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q10', 1, true, 'Rất tinh mắt! Khi i == 3, continue nhảy qua dòng i += 1 bên dưới, nên i mãi giữ nguyên là 3 và lặp vô hạn!')"><input type="radio" name="l7q10"><span>B. In 1, 2 rồi treo (lặp vô hạn) tại i = 3</span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q10', 2, false, 'Vì i += 1 nằm dưới continue nên không bao giờ tăng tới 4.')"><input type="radio" name="l7q10"><span>C. In 1, 2, 4, 5</span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q10', 3, false, 'Cú pháp Python hợp lệ hoàn toàn.')"><input type="radio" name="l7q10"><span>D. Báo lỗi SyntaxError</span></label>
-          </div>
-          <div class="quiz-feedback"></div>
-        </div>
-
-        <div class="quiz-card" id="l7q11">
-          <div class="quiz-q-num">Câu 11</div>
-          <div class="quiz-q-text">Với cấu trúc <code>while True:</code>, làm sao để chương trình có thể thoát ra an toàn?</div>
-          <div class="quiz-options">
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q11', 0, true, 'Đúng! Bên trong while True: bắt buộc có điều kiện if dẫn tới break (hoặc return khi dùng trong hàm).')"><input type="radio" name="l7q11"><span>A. Kết hợp <code>if &lt;điều_kiện_dừng&gt;: break</code> bên trong vòng lặp</span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q11', 1, false, 'continue chỉ quay lại đầu vòng lặp, không thoát ra.')"><input type="radio" name="l7q11"><span>B. Dùng lệnh <code>continue</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q11', 2, false, 'True là hằng số, không tự đổi thành False.')"><input type="radio" name="l7q11"><span>C. Chương trình tự thoát sau 10 giây</span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q11', 3, false, 'pass chỉ là lệnh rỗng không làm gì cả.')"><input type="radio" name="l7q11"><span>D. Dùng lệnh <code>pass</code></span></label>
-          </div>
-          <div class="quiz-feedback"></div>
-        </div>
-
-        <div class="quiz-card" id="l7q12">
-          <div class="quiz-q-num">Câu 12</div>
-          <div class="quiz-q-text">Vòng lặp <code>while</code> lồng nhau sau in ra dấu <code>*</code> tổng cộng bao nhiêu lần?</div>
-          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">hang = 1
-while hang &lt;= 3:
-    cot = 1
-    while cot &lt;= 4:
-        print("*")
-        cot += 1
-    hang += 1</pre>
-          <div class="quiz-options">
-            <label class="quiz-option" onclick="selectQuizOption('l7q12', 0, false, 'Vòng trong chạy 4 lần cho mỗi lần của vòng ngoài (3 lần).')"><input type="radio" name="l7q12"><span>A. 7 lần</span></label>
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q12', 1, true, 'Chính xác! Vòng ngoài chạy 3 lượt, mỗi lượt vòng trong chạy 4 lượt -> 3 × 4 = 12 lần.')"><input type="radio" name="l7q12"><span>B. 12 lần</span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q12', 2, false, 'Không phải 3 lần.')"><input type="radio" name="l7q12"><span>C. 3 lần</span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l7q12', 3, false, 'cot được đặt lại bằng 1 ở mỗi hàng.')"><input type="radio" name="l7q12"><span>D. 4 lần</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q12', 0, false, '1 và 2 vẫn in ra bình thường.')"><input type="radio" name="l7q12"><span>A. Không in ra số nào</span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l7q12', 1, true, 'Rất tinh mắt! Khi i == 3, continue nhảy qua dòng i += 1 bên dưới, nên i mãi giữ nguyên là 3 và lặp vô hạn!')"><input type="radio" name="l7q12"><span>B. In 1, 2 rồi treo (lặp vô hạn) tại i = 3</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q12', 2, false, 'Vì i += 1 nằm dưới continue nên không bao giờ tăng tới 4.')"><input type="radio" name="l7q12"><span>C. In 1, 2, 4, 5</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l7q12', 3, false, 'Cú pháp Python hợp lệ hoàn toàn.')"><input type="radio" name="l7q12"><span>D. Báo lỗi SyntaxError</span></label>
           </div>
           <div class="quiz-feedback"></div>
         </div>
@@ -603,42 +646,64 @@ while hang &lt;= 3:
     </div>
 
     <!-- =========================================================================
-         TAB 4: BÀI TẬP THỰC HÀNH
+         TAB 4: BÀI TẬP THỰC HÀNH PHÂN TẦNG (VS CODE)
          ========================================================================= -->
     <div id="pane-practice" class="tab-pane" hidden>
 
+      <div class="alert alert-info" style="margin-bottom:18px;">
+        <span>💻</span>
+        <div>
+          <strong>Quy trình thực hành trên VS Code (33 phút):</strong> Tạo/mở file <code>bai7.py</code>, gõ code theo từng cấp độ và bấm nút <strong>▶ Run</strong>. Nếu lỡ lặp vô hạn, bấm chuột vào khung Terminal và nhấn <strong><code>Ctrl + C</code></strong> để dừng.<br>
+          <strong>Cả lớp bắt buộc hoàn thành Cấp 1 &amp; Cấp 2</strong> (để chuẩn bị kiểm tra Bài 8); <strong>các bạn làm nhanh tiếp tục Cấp 3</strong>.
+        </div>
+      </div>
+
       <div class="exercise-box">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 1: Máy Tính Cộng Dồn (Nhập Tới 0 Thì Dừng)</h3>
-          <span class="badge-level badge-easy">Cơ bản</span>
+          <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 1A: Điền 3 Chỗ Trống (K–Đ–C) &amp; Sửa Lỗi Treo Máy</h3>
+          <span class="badge-level badge-easy">Cấp 1 · Bắt buộc</span>
         </div>
-        <p style="font-size:14px; color:#475569;">Viết chương trình liên tục yêu cầu người dùng nhập vào số nguyên. Nếu số khác <code>0</code> thì cộng vào tổng; nếu nhập đúng <code>0</code> thì dừng vòng lặp và in tổng các số đã nhập.</p>
-        <table class="testcase-table">
-          <thead><tr><th>Input mẫu</th><th>Output mẫu</th></tr></thead>
-          <tbody><tr><td><code>5</code><br><code>12</code><br><code>-3</code><br><code>0</code></td><td><code>14</code></td></tr></tbody>
-        </table>
+        <p style="font-size:14px; color:#475569;">Copy đoạn Starter Code dưới đây vào <strong>VS Code</strong>, thay <code>___</code> để in dãy số chẵn <code>2, 4, 6, 8, 10</code> bằng <code>while</code>, sau đó sửa đoạn code B đang bị lặp vô hạn:</p>
+        <div class="code-box" style="margin:12px 0;">
+          <div class="code-header"><span>starter_1a.py (Copy vào VS Code và điền chỗ trống)</span><button class="btn-copy" data-target="l7-st1a">Sao chép</button></div>
+          <div class="code-editor-area"><textarea id="l7-st1a" readonly style="min-height:175px;"># Phần A: Điền 3 mảnh ghép để in 2, 4, 6, 8, 10
+i = ___
+while i <= ___:
+    print(i)
+    i += ___
+
+# Phần B: Đoạn code sau đang lặp vô hạn, hãy thêm 1 dòng để sửa!
+dem = 1
+while dem <= 3:
+    print("Xin chao")</textarea></div>
+        </div>
         <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
           <summary style="font-weight:700; color:#2563eb; cursor:pointer;">💡 Xem lời giải</summary>
-          <div class="code-box" style="margin-top:10px;"><div class="code-header"><span>bai1_cong_don.py</span><button class="btn-copy" data-target="l7-s1">Sao chép</button></div>
-          <div class="code-editor-area"><textarea id="l7-s1" readonly style="min-height:130px;">tong = 0
-while True:
-    n = int(input())
-    if n == 0:
-        break
-    tong += n
-print(tong)</textarea></div></div>
+          <div class="code-box" style="margin-top:10px;"><div class="code-header"><span>bai1a_kdc.py</span><button class="btn-copy" data-target="l7-s1a">Sao chép</button></div>
+          <div class="code-editor-area"><textarea id="l7-s1a" readonly style="min-height:170px;"># Phần A
+i = 2
+while i <= 10:
+    print(i)
+    i += 2
+
+# Phần B (thêm dòng cập nhật dem += 1)
+dem = 1
+while dem <= 3:
+    print("Xin chao")
+    dem += 1</textarea></div></div>
         </details>
       </div>
 
       <div class="exercise-box">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 2: Kiểm Tra Đầu Vào Hợp Lệ (Điểm 0 – 10)</h3>
-          <span class="badge-level badge-easy">Cơ bản</span>
+          <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 1B: Kiểm Tra Đầu Vào Hợp Lệ (Điểm 0 – 10)</h3>
+          <span class="badge-level badge-easy">Cấp 1 · Bắt buộc</span>
         </div>
         <p style="font-size:14px; color:#475569;">Nhập điểm số thực <code>diem</code>. Nếu <code>diem &lt; 0</code> hoặc <code>diem &gt; 10</code> thì in <code>"Diem khong hop le, nhap lai!"</code> và bắt nhập lại cho đến khi đúng. Khi hợp lệ, in <code>"Hop le:"</code> kèm điểm.</p>
-        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+        <p style="font-size:13px; color:#64748b; margin-top:6px;"><em>Gợi ý:</em> Dùng khung <code>diem = float(input(...))</code> rồi <code>while diem &lt; 0 or diem &gt; 10:</code></p>
+        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0; margin-top:10px;">
           <summary style="font-weight:700; color:#2563eb; cursor:pointer;">💡 Xem lời giải</summary>
-          <div class="code-box" style="margin-top:10px;"><div class="code-header"><span>bai2_kiem_tra_diem.py</span><button class="btn-copy" data-target="l7-s2">Sao chép</button></div>
+          <div class="code-box" style="margin-top:10px;"><div class="code-header"><span>bai1b_kiem_tra_diem.py</span><button class="btn-copy" data-target="l7-s2">Sao chép</button></div>
           <div class="code-editor-area"><textarea id="l7-s2" readonly style="min-height:120px;">diem = float(input("Nhập điểm (0-10): "))
 while diem &lt; 0 or diem &gt; 10:
     print("Diem khong hop le, nhap lai!")
@@ -647,10 +712,33 @@ print("Hop le:", diem)</textarea></div></div>
         </details>
       </div>
 
+      <div class="exercise-box" style="border:2px solid #2563eb;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài 2: Máy Tính Cộng Dồn (Nhập Tới 0 Thì Dừng)</h3>
+          <span class="badge-level badge-medium">Cấp 2 · Chuẩn kiểm tra Bài 8</span>
+        </div>
+        <p style="font-size:14px; color:#475569;">Viết chương trình liên tục yêu cầu người dùng nhập vào số nguyên. Nếu số khác <code>0</code> thì cộng vào tổng; nếu nhập đúng <code>0</code> thì dừng vòng lặp bằng <code>break</code> và in tổng các số đã nhập.</p>
+        <table class="testcase-table">
+          <thead><tr><th>Input mẫu</th><th>Output mẫu</th></tr></thead>
+          <tbody><tr><td><code>5</code><br><code>12</code><br><code>-3</code><br><code>0</code></td><td><code>14</code></td></tr></tbody>
+        </table>
+        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">💡 Xem lời giải</summary>
+          <div class="code-box" style="margin-top:10px;"><div class="code-header"><span>bai2_cong_don.py</span><button class="btn-copy" data-target="l7-s1">Sao chép</button></div>
+          <div class="code-editor-area"><textarea id="l7-s1" readonly style="min-height:140px;">tong = 0
+while True:
+    n = int(input("Nhập số (0 để dừng): "))
+    if n == 0:
+        break
+    tong += n
+print("Tổng:", tong)</textarea></div></div>
+        </details>
+      </div>
+
       <div class="exercise-box">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 3: Khóa Thẻ ATM Sau 3 Lần Sai Mật Khẩu</h3>
-          <span class="badge-level badge-medium">Trung bình</span>
+          <span class="badge-level badge-hard">Cấp 3 · ⭐ Thử thách</span>
         </div>
         <p style="font-size:14px; color:#475569;">Cho trước mã PIN đúng là <code>"2468"</code>. Người dùng có tối đa <strong>3 lần</strong> nhập. Đúng thì in <code>"Mo khoa thanh cong"</code> và dừng ngay bằng <code>break</code>; nếu sai hết 3 lần thì in <code>"The da bi khoa!"</code>.</p>
         <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
@@ -677,7 +765,7 @@ if not da_mo:
       <div class="exercise-box">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 4: Đếm Số Chữ Số Của Một Số Nguyên Dương</h3>
-          <span class="badge-level badge-medium">Trung bình</span>
+          <span class="badge-level badge-hard">Cấp 3 · ⭐ Thử thách</span>
         </div>
         <p style="font-size:14px; color:#475569;">Nhập số nguyên dương <code>n</code>. Dùng vòng lặp <code>while</code> và phép chia nguyên <code>// 10</code> (Bài 3) để đếm xem <code>n</code> có bao nhiêu chữ số (ví dụ <code>2026</code> có <code>4</code> chữ số).</p>
         <table class="testcase-table">
@@ -699,7 +787,7 @@ print(dem)</textarea></div></div>
       <div class="exercise-box" style="border:2px solid #0284c7;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h3 style="font-size:18px; font-weight:800; color:#0369a1;">Bài 5: Casino Đoán Số Bí Mật (While + Random + Continue)</h3>
-          <span class="badge-level badge-hard">Thử thách</span>
+          <span class="badge-level badge-hard">Cấp 3 · ⭐ Thử thách</span>
         </div>
         <p style="font-size:14px; color:#475569;">Dùng <code>import random</code> tạo số bí mật từ 1 đến 50. Cho phép tối đa 7 lượt đoán. Nếu người chơi nhập số ngoài khoảng 1–50, dùng <code>continue</code> để không trừ lượt và yêu cầu nhập lại!</p>
         <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
@@ -735,7 +823,7 @@ if not thang:
     <!-- Pager -->
     <div class="lesson-pager">
       <a href="../LESSON 6/index.html" class="pager-btn">&larr; Bài Trước: Bài 6 - Vòng Lặp for &amp; range()</a>
-      <a href="../LESSON 8/index.html" class="pager-btn primary">Bài Tiếp Theo: Bài 8 - Dự Án Giải Quyết Vấn Đề &rarr;</a>
+      <a href="../LESSON 8/index.html" class="pager-btn primary">Bài Tiếp Theo: Bài 8 - Giải Quyết Vấn Đề &amp; Ôn Tập Kiểm Tra &rarr;</a>
     </div>
 
   </main>
@@ -998,10 +1086,10 @@ if not thang:
       const ed = document.getElementById("lesson7-editor");
       const t = document.getElementById("l7-title");
       const samples = {
-        1: ["nhap_den_am_1.py", `# Nhập các số cho đến khi nhập -1 thì dừng\ntong = 0\nwhile True:\n    n = int(input("Nhập số (-1 để dừng): "))\n    if n == -1:\n        break\n    tong += n\nprint("Tổng các số đã nhập là:", tong)`],
-        2: ["kiem_tra_mat_khau.py", `# Nhập mật khẩu tối đa 3 lần\nmat_khau_dung = "Mindx2026"\nlan = 0\nda_vao = False\n\nwhile lan < 3:\n    mk = input("Nhập mật khẩu: ")\n    lan += 1\n    if mk == mat_khau_dung:\n        print("Đăng nhập thành công!")\n        da_vao = True\n        break\n    print("Sai mật khẩu! Còn", 3 - lan, "lần thử.")\n\nif not da_vao:\n    print("Tài khoản tạm khóa!")`],
-        3: ["break_va_continue.py", `# In số từ 1 đến 10, bỏ qua số 3, dừng ở 7\ni = 0\nwhile i < 10:\n    i += 1\n    if i == 3:\n        continue\n    if i == 7:\n        print("Gặp 7 -> break!")\n        break\n    print(i)`],
-        4: ["while_long_nhau.py", `# Vẽ hình chữ nhật sao 3x5 bằng while lồng nhau\nhang = 1\nwhile hang <= 3:\n    dong = ""\n    cot = 1\n    while cot <= 5:\n        dong += "* "\n        cot += 1\n    print(dong)\n    hang += 1`]
+        1: ["dem_1_den_5.py", `# 3 mảnh ghép K - Đ - C: in từ 1 đến 5\ni = 1\nwhile i <= 5:\n    print(i)\n    i += 1\nprint("Xong!")`],
+        2: ["mat_khau_co_ban.py", `# Dạng thuần: lặp đến khi nhập đúng "1234"\nmk = input("Nhập mật khẩu: ")\nwhile mk != "1234":\n    print("Sai rồi, nhập lại!")\n    mk = input("Nhập mật khẩu: ")\nprint("Mở khóa thành công!")`],
+        3: ["nhap_den_0.py", `# Cộng dồn các số đến khi nhập 0 thì dừng bằng break\ntong = 0\nwhile True:\n    n = int(input("Nhập số (0 để dừng): "))\n    if n == 0:\n        break\n    tong += n\nprint("Tổng các số đã nhập là:", tong)`],
+        4: ["break_va_continue.py", `# In số từ 1 đến 10, bỏ qua số 3, dừng ở 7\ni = 0\nwhile i < 10:\n    i += 1\n    if i == 3:\n        continue\n    if i == 7:\n        print("Gặp 7 -> break!")\n        break\n    print(i)`]
       };
       t.innerText = samples[id][0];
       ed.value = samples[id][1];
