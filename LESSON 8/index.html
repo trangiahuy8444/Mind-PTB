@@ -137,30 +137,44 @@
           <h2 class="card-title"><span class="icon-box">🔢</span> 2. Thực Hành Quy Trình 4 Bước: Bài Toán Số Nguyên Tố Bé Hơn N</h2>
           <span style="font-size:12px; background:#dbeafe; color:#1e40af; padding:4px 10px; border-radius:20px; font-weight:600;">Trọng tâm VS Code</span>
         </div>
-        <p>Đề bài: <em>"In ra các số nguyên tố bé hơn <code>N</code> trên cùng một dòng và tính tổng của chúng."</em> Thay vì viết một mạch, ta tách thành <strong>3 mảnh ghép</strong>:</p>
-        <div class="grid-2" style="margin-top:14px; align-items:start;">
-          <div>
-            <table class="testcase-table" style="margin:0;">
-              <thead><tr><th>Mảnh ghép</th><th>Việc cần làm</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Mảnh 1</strong></td><td>Kiểm tra <strong>1 số <code>n</code></strong> có phải số nguyên tố không bằng biến cờ <code>is_prime = True</code> + <code>break</code>.</td></tr>
-                <tr><td><strong>Mảnh 2</strong></td><td>Cho <code>i</code> chạy từ <code>2</code> đến <code>N - 1</code> bằng <code>for i in range(2, N):</code>.</td></tr>
-                <tr><td><strong>Mảnh 3</strong></td><td>Nếu <code>is_prime</code> đúng thì <code>print(i, end=" ")</code> và cộng <code>s += i</code>.</td></tr>
-              </tbody>
-            </table>
-            <div class="alert alert-danger" style="margin-top:12px;">
-              <span>⚠️</span>
-              <div>
-                <strong>3 vị trí cực dễ đặt sai khi lắp ghép:</strong><br>
-                1. <code>s = 0</code> đặt <strong>ngoài cùng</strong> (trước <code>for i</code>).<br>
-                2. <code>is_prime = True</code> phải đặt <strong>bên trong</strong> <code>for i</code> để làm mới cho từng số <code>i</code>.<br>
-                3. <code>print("\nTong:", s)</code> đặt <strong>ngoài cùng</strong> sau khi vòng lặp chạy xong.
-              </div>
-            </div>
+        <p>Đề bài: <em>"In ra các số nguyên tố bé hơn <code>N</code> trên cùng một dòng và tính tổng của chúng."</em> Áp dụng lần lượt đúng <strong>4 bước</strong>:</p>
+
+        <div class="grid-2" style="margin-top:14px; gap:12px;">
+          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:var(--radius-md); padding:14px;">
+            <div style="font-size:12px; font-weight:800; color:#2563eb;">BƯỚC 1 · HIỂU ĐỀ &amp; INPUT / OUTPUT</div>
+            <ul style="padding-left:18px; margin:6px 0 0; font-size:13.5px; color:#1e3a8a; line-height:1.6;">
+              <li><strong>Input:</strong> Số nguyên <code>N</code> (hoặc gán sẵn <code>N = 100</code>).</li>
+              <li><strong>Output dòng 1:</strong> Các số nguyên tố <strong>bé hơn <code>N</code></strong> (chỉ đến <code>N - 1</code>), in ngang bằng <code>end=" "</code>.</li>
+              <li><strong>Output dòng 2:</strong> Tổng <code>s</code> của các số đó.</li>
+            </ul>
           </div>
-          <div class="code-box" style="margin:0;">
-            <div class="code-header"><span>manh1_kiem_tra_1_so.py (Gõ cùng thầy trên VS Code)</span><button class="btn-copy" data-target="th-prime1">Sao chép</button></div>
-            <div class="code-editor-area"><textarea id="th-prime1" readonly style="min-height:220px;"># Mảnh 1: Kiểm tra 1 số n xem có phải số nguyên tố?
+          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:var(--radius-md); padding:14px;">
+            <div style="font-size:12px; font-weight:800; color:#16a34a;">BƯỚC 2 · CHIA NHỎ (3 MẢNH GHÉP)</div>
+            <ul style="padding-left:18px; margin:6px 0 0; font-size:13.5px; color:#14532d; line-height:1.6;">
+              <li><strong>Mảnh 1:</strong> Kiểm tra <strong>1 số <code>n</code></strong> có phải số nguyên tố (<code>is_prime = True</code> + <code>break</code>).</li>
+              <li><strong>Mảnh 2:</strong> Cho <code>i</code> chạy từ <code>2</code> đến <code>N - 1</code> (<code>for i in range(2, N):</code>).</li>
+              <li><strong>Mảnh 3:</strong> Nếu <code>is_prime</code> đúng thì <code>print(i, end=" ")</code> và cộng <code>s += i</code>.</li>
+            </ul>
+          </div>
+          <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:var(--radius-md); padding:14px;">
+            <div style="font-size:12px; font-weight:800; color:#d97706;">BƯỚC 3 · DỰNG KHUNG SƯỜN &amp; LẮP GHÉP</div>
+            <ul style="padding-left:18px; margin:6px 0 0; font-size:13.5px; color:#78350f; line-height:1.6;">
+              <li>Code chạy chắc <strong>Mảnh 1</strong> (khung bên dưới) trước rồi mới bọc vòng <code>for i</code>.</li>
+              <li><strong>3 vị trí dễ đặt sai:</strong> <code>s = 0</code> đặt <strong>ngoài cùng</strong>; <code>is_prime = True</code> đặt <strong>trong <code>for i</code></strong>; <code>print("\nTong:", s)</code> đặt <strong>ngoài cùng</strong>.</li>
+            </ul>
+          </div>
+          <div style="background:#fdf2f8; border:1px solid #fbcfe8; border-radius:var(--radius-md); padding:14px;">
+            <div style="font-size:12px; font-weight:800; color:#db2777;">BƯỚC 4 · CHẠY THỬ &amp; SOÁT LỖI</div>
+            <ul style="padding-left:18px; margin:6px 0 0; font-size:13.5px; color:#831843; line-height:1.6;">
+              <li>Thử dữ liệu nhỏ <code>N = 20</code> → phải ra <code>2 3 5 7 11 13 17 19</code> và <code>Tong: 77</code>.</li>
+              <li>Đúng rồi mới tăng <code>N = 50</code> (<code>Tong: 328</code>) và <code>N = 100</code> (<code>Tong: 1060</code>); soát kỹ dấu <code>:</code> và thụt lề 4 dấu cách.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code-box" style="margin:14px 0 0;">
+          <div class="code-header"><span>manh1_kiem_tra_1_so.py (Bước 3 — Gõ cùng thầy Mảnh 1 trên VS Code trước khi lắp ghép)</span><button class="btn-copy" data-target="th-prime1">Sao chép</button></div>
+          <div class="code-editor-area"><textarea id="th-prime1" readonly style="min-height:200px;"># Mảnh 1: Kiểm tra 1 số n xem có phải số nguyên tố?
 n = int(input("Nhập n (>= 2): "))
 is_prime = True
 
@@ -173,7 +187,6 @@ if is_prime:
     print(n, "là số nguyên tố")
 else:
     print(n, "không phải số nguyên tố")</textarea></div>
-          </div>
         </div>
       </div>
 
