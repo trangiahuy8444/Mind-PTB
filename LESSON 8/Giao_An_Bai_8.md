@@ -1,74 +1,64 @@
 # KẾ HOẠCH BÀI DẠY (GIÁO ÁN 120 PHÚT)
-## BÀI 8: LẬP TRÌNH GIẢI QUYẾT VẤN ĐỀ — DỰ ÁN "SINH TỒN TRÊN HOANG ĐẢO"
+## BÀI 8: LẬP TRÌNH GIẢI QUYẾT VẤN ĐỀ
 **Khóa học:** Lập trình Python Cơ Bản (`TT-C4K-PTB30`)  
+**Đối tượng lớp:** 13 học sinh (10–11 bạn học lực khá yếu, 2–3 bạn giỏi)  
 **Thời lượng:** 120 phút  
+**Môi trường thực hành trên lớp:** **VS Code** (`bai8.py`)  
 **Giáo viên phụ trách:** Thầy Huy Trần  
-**Học liệu tương tác đi kèm:** `LESSON 8/index.html` · Mã nguồn mẫu: `LESSON 8/bai8_giai_quyet_van_de.py`
+**Học liệu đi kèm:** `LESSON 8/index.html` (TV Mode + Mô phỏng + Trắc nghiệm toàn màn hình + Thực hành không đáp án) · Đáp án GV riêng trên máy thầy: `Dap_An_Giao_Vien_Bai_8.py`  
+**Nguyên tắc:** Không nhắc từ khóa kiểm tra trên học liệu; rèn tư duy **chia nhỏ 1 bài toán tổng hợp** thành các mảnh dễ làm trước rồi mới lắp ghép hoàn chỉnh.
 
 ---
 
-## I. MỤC TIÊU BÀI HỌC
+## I. MỤC TIÊU BÀI HỌC PHÂN TẦNG (10 YẾU + 3 GIỎI)
 
-### 1. Kiến thức
-- Nắm vững **quy trình 4 bước giải quyết vấn đề** bằng lập trình: (1) Hiểu đề & xác định Input/Output, (2) Phân rã bài toán lớn thành các bước nhỏ (Decomposition), (3) Thiết kế khung sườn mã nguồn & trạng thái (Skeleton & State), (4) Lắp ghép code, kiểm thử và sửa lỗi.
-- Hiểu mô hình **Game Loop & Quản lý trạng thái (Game State)**: duy trì các biến `mau`, `thuc_an`, `nuoc_uong`, `ngay` trong vòng lặp `while True`.
-- Biết cách sử dụng thư viện `random` (`random.randint()`) để tạo yếu tố ngẫu nhiên.
-
-### 2. Kỹ năng
-- Tổng hợp thành thạo kiến thức từ Bài 1 đến Bài 7 (Biến, Ép kiểu, Toán tử, `if-elif-else`, `for`, `while`, `break`, `continue`) để giải quyết một bài toán thực tế hoàn chỉnh.
-- Thiết kế khung sườn chương trình (Skeleton Code) trước khi viết chi tiết từng nhánh, tránh rối logic.
-- Chạy thử các tình huống biên (máu về 0, chỉ số vượt 100, nhập lựa chọn sai) để debug.
-
-### 3. Phẩm chất
-- Tư duy hệ thống, không hoảng sợ trước đề bài dài.
-- Tinh thần hợp tác, kiểm thử chéo và phản biện tích cực sản phẩm của bạn.
+| Tầng mục tiêu | Đối tượng | Yêu cầu cần đạt cuối buổi 8 |
+| :--- | :--- | :--- |
+| **Tầng Lõi (Bắt buộc)** | **100% cả lớp** (ưu tiên 10–11 bạn yếu) | 1. Nắm **3 cấu trúc cơ bản** (*Tuần tự – Rẽ nhánh – Lặp*) và **Quy trình 4 bước** (*Hiểu đề → Chia nhỏ → Dựng khung → Chạy thử & Soát lỗi*).<br>2. Viết được **Mảnh 1** (kiểm tra 1 số nguyên tố bằng `is_prime = True` + `break`) và lắp thành bài toán tìm & tính tổng số nguyên tố bé hơn `N`.<br>3. Phân biệt 3 vị trí đặt biến dễ sai: `s = 0` ngoài cùng, `is_prime = True` **trong** vòng `for i`, `print("\nTong:", s)` ngoài cùng.<br>4. Hoàn thành chắc **Câu 1–8 (Cốt lõi)** trên Tab 3 trong chế độ toàn màn hình. |
+| **Tầng Nâng cao** | Cả lớp làm quen · nhóm khá làm chắc | Thành thạo `str(i) * k` (lặp chuỗi liền nhau), trace & viết `while` kết hợp `continue` + `break` không bị lệch vị trí `print`, hoàn thành **Câu 9–12**. |
+| **Tầng Mở rộng** | **2–3 bạn giỏi** | Tự lập trình **Bài 4 (Máy bán nước tự động)** hoặc **Bài 5 (Game Sinh Tồn Trên Hoang Đảo)** hoàn chỉnh trên VS Code. |
 
 ---
 
-## II. LIÊN KẾT KIẾN THỨC
+## II. LIÊN KẾT KIẾN THỨC (BÀI 1 → BÀI 8 → BÀI 9)
 
-| Kiến thức các bài trước | Vai trò trong Bài 8 |
+| Kiến thức đã học | Vai trò trong Bài 8 |
 | :--- | :--- |
-| Bài 1 & 2 – Biến, `input()`, `int()` | Lưu trữ chỉ số nhân vật & đọc lựa chọn từ menu người chơi |
-| Bài 3 – Toán tử `//`, `%`, logic `and`/`or` | Tính toán cộng/trừ chỉ số, kiểm tra điều kiện chết (`mau <= 0 or nuoc <= 0`) |
-| Bài 4 – `if - elif - else` | Rẽ nhánh 4 hành động (Săn bắn, Tìm nước, Nghỉ ngơi, Đóng bè) |
-| Bài 6 & 7 – `while True`, `break`, `continue` | Vòng lặp ngày trôi qua, nhập sai menu thì `continue`, thắng/thua thì `break` |
-| **→ Bài 9** | Kiểm tra Vòng lặp (Checkpoint 2) & học **Danh sách (`list`)** để lưu cả **balo nhiều vật phẩm** thay vì từng biến lẻ! |
+| **Bài 1–3** – `print(..., end=" ")`, `int(input())`, `%`, `str(i) * k` | In ngang trên cùng 1 dòng, kiểm tra chia hết `n % j == 0`, tránh lỗi quên `int()`. |
+| **Bài 4–5** – `if - elif - else`, dấu `:`, thụt lề 4 dấu cách | Rẽ nhánh kiểm tra ước và soát lỗi thiếu dấu `:` kinh điển. |
+| **Bài 6–7** – `for`, `range()`, `while`, `break`, `continue` | Lắp ghép vòng lặp lồng `for` / `while`, dùng `is_prime = False` + `break` để thoát sớm. |
+| **→ Bài 9 (Buổi sau)** | Giới thiệu **Danh sách (`list`)** để lưu nhiều dữ liệu trong 1 biến (vd: điểm cả lớp, balo nhiều món đồ). |
 
 ---
 
-## III. TIẾN TRÌNH DẠY HỌC (120 PHÚT)
+## III. TIẾN TRÌNH DẠY HỌC CHI TIẾT (120 PHÚT)
 
-| Thời gian | Hoạt động | Nội dung & Phương pháp | Học liệu |
-| :--- | :--- | :--- | :--- |
-| **00' – 15'** | **HĐ1: Cuộc họp Studio & Trải nghiệm mẫu** | HS chơi thử bản mô phỏng **Sinh Tồn Trên Hoang Đảo** trên Tab 2 để hiểu luật chơi, các biến trạng thái và xem code Python chạy song song. | Tab 2 – Survival Simulator |
-| **15' – 35'** | **HĐ2: Phân tích & Phân rã bài toán (4 bước)** | GV hướng dẫn HS điền bảng phân rã: **Biến trạng thái** là gì? **Menu hành động** gồm gì? **Điều kiện Thắng/Thua** là gì? Giải thích kỹ thuật viết **Skeleton Code** trước. | Tab 1 mục 1, 2 |
-| **35' – 65'** | **HĐ3: Sprint 1 – Dựng khung sườn & Phiên bản Cơ bản** | HS tự gõ khung vòng lặp `while True`, menu 3 hành động và điều kiện sống qua 7 ngày trên VS Code / Code Lab. | Tab 1 mục 3 & Code Lab |
-| **65' – 70'** | Nghỉ giải lao | | |
-| **70' – 100'** | **HĐ4: Sprint 2 – Nâng cấp (Bão tố random & Đóng bè)** | Phân hóa theo 3 mức: Cơ bản (3 hành động + sống 7 ngày) → Nâng cấp (thêm `random.randint` bão tố & chặn chỉ số `0..100`) → Thử thách (thu thập 4 gỗ đóng bè thoát sớm). | Tab 4 & VS Code |
-| **100' – 112'** | **HĐ5: Chơi thử chéo & Trắc nghiệm** | HS làm 10 câu trắc nghiệm tổng hợp tư duy giải quyết vấn đề trên Tab 3. | Tab 3 |
-| **112' – 120'** | **HĐ6: Tổng kết & cầu nối Bài 9** | Đặt câu hỏi mở: *"Nếu nhân vật nhặt được 10 món đồ khác nhau (dao, bật lửa, cá, gỗ, thuốc...), chẳng lẽ tạo 10 biến?"* → Mở ra **Bài 9: Danh sách (`list`)**! | Tab 1 mục cầu nối |
+| Thời gian | Hoạt động & Công cụ | Kịch bản triển khai (Thầy – HS yếu – HS giỏi) |
+| :--- | :--- | :--- |
+| **00' – 12'** *(12')* | **HĐ1: Khởi động trên VS Code — Hỏi miệng bài cũ**<br>*💻 VS Code (5 comment đề)* | Thầy dán sẵn 5 comment đề ngắn vào VS Code và gọi trực tiếp HS (ưu tiên gọi nhóm yếu ở Câu 1–3) để ôn lại `for`, `range(n+1)`, `while`, `continue`/`break`, `end=" "` và lỗi quên dấu `:`. |
+| **12' – 28'** *(16')* | **HĐ2: Quy trình 4 bước Giải quyết vấn đề**<br>*📺 TV Mode · Tab 1 (Mục 1, 2)* | • Nhắc nhanh **3 cấu trúc cơ bản** (*Tuần tự – Rẽ nhánh – Lặp*).<br>• Chiếu **Quy trình 4 bước** (Hiểu Input/Output → Chia nhỏ → Dựng khung sườn → Chạy thử & Soát lỗi).<br>• Phân rã bài toán mẫu **"Tìm & tính tổng các số nguyên tố bé hơn `N`"** thành **3 mảnh ghép**: Mảnh 1 (*kiểm tra 1 số*) → Mảnh 2 (*duyệt `2..N-1`*) → Mảnh 3 (*in ngang & cộng tổng*). |
+| **28' – 44'** *(16')* | **HĐ3: "Gõ cùng thầy" trên VS Code (We Do — Mảnh 1)**<br>*💻 Cả lớp mở VS Code (`bai8.py`)* | Thầy gõ từng dòng **Mảnh 1** (`manh1_kiem_tra_1_so.py`) — kiểm tra 1 số `n` có phải số nguyên tố không (`is_prime = True`, `for j in range(2, n):`, `if n % j == 0: is_prime = False; break`). Cả lớp gõ theo và chạy thử với `7`, `9`, `2`. Thầy đi 1 vòng đảm bảo 100% HS chạy được. |
+| **44' – 58'** *(14')* | **HĐ4: Lắp ghép 3 mảnh & Chốt 3 vị trí dễ đặt sai**<br>*📺 TV Mode · Tab 1 + VS Code* | Thầy demo cách bọc Mảnh 1 vào trong `for i in range(2, 20):` để in các số nguyên tố `< 20` và tính tổng `s`. Nhấn mạnh 3 vị trí sống còn:<br>1. `s = 0` đặt **ngoài cùng** trước `for i`.<br>2. `is_prime = True` đặt **bên trong** `for i` (reset lại cho từng số `i`).<br>3. `print("\nTong:", s)` đặt **ngoài cùng** sau khi kết thúc vòng lặp. |
+| **58' – 64'** *(6')* | **Nghỉ giải lao** | HS nghỉ mắt; mở sẵn **Survival Island Simulator** trên Tab 2 cho HS lên chơi thử 2–3 phút. |
+| **64' – 96'** *(32')* | **HĐ5: Thực hành 3 chặng ngắn trên VS Code (Không đáp án trên web)**<br>*💻 Tab 4 (đề + gợi ý chống copy) + VS Code* | **Đáp án lưu riêng trong `Dap_An_Giao_Vien_Bai_8.py` trên máy thầy.**<br>• **Chặng 1 — Làm nóng đồng loạt (8'):** Cả lớp làm **Bài 1** (Starter Code điền khuyết: in ngang & tổng số chia hết cho 3 từ `1` đến `n`). Hết giờ gọi 1 bạn đọc đáp án.<br>• **Chặng 2 — Phân tầng luyện tập (18' · xong bài nào giơ tay thầy duyệt):**<br>  - **Bài 2 (Cấp 1 · Bắt buộc):** *(A)* `str(i) * 4` in `1111`..`4444`; *(B)* `while` bỏ `4` (`continue`), dừng sau khi in `7` (`break`).<br>  - **Bài 3 (Cấp 2 · Trọng tâm cả lớp):** Tự viết lại bài **In & tính tổng các số nguyên tố bé hơn `N`**, test `N = 20` (`77`), `N = 50` (`328`), `N = 100` (`1060`).<br>  - **Cấp 3 (2–3 bạn giỏi làm song song):** **Bài 4** (Máy bán nước) hoặc **Bài 5** (Game Sinh Tồn Trên Hoang Đảo).<br>• **Chặng 3 — Chữa lỗi chung (6'):** Thầy mở `Dap_An_Giao_Vien_Bai_8.py` trên VS Code chữa **Bài 3**, soi kỹ 2 lỗi hay dính nhất (`is_prime` đặt ngoài vòng `i`, quên `:` / sai thụt lề). |
+| **96' – 112'** *(16')* | **HĐ6: Trắc nghiệm tổng hợp 12 câu (Chế độ Toàn màn hình)**<br>*💻 Tab 3 (HS làm) → 📺 TV Mode (Thầy chữa)* | • **8' đầu:** HS bấm **`🚀 Bắt đầu làm bài (Toàn màn hình)`** trên Tab 3 để làm **12 câu tổng hợp** (hệ thống tự bật toàn màn hình, chặn copy/Inspect và đếm cảnh báo chuyển tab; HS vẫn có nút **`🚪 Dừng làm trắc nghiệm`** hoặc chuyển tab nếu muốn dừng). Nhóm yếu làm chắc **Câu 1–8**; nhóm giỏi làm hết **Câu 1–12**.<br>• **8' sau:** HS bấm dừng toàn màn hình; thầy mở TV Mode trên Tab 3 chữa kỹ các câu bẫy (lặp xác định vs không xác định, lỗi thiếu `:`, `range(n+1)`, `str(i)*4`, `while` + `continue`/`break`, vị trí `is_prime = True`). |
+| **112' – 120'** *(8')* | **HĐ7: Tổng kết & Cầu nối sang Bài 9**<br>*📺 TV Mode · Cuối Tab 1* | Chốt Checklist tự soát lỗi (dấu `:`, thụt lề, `int()`, vị trí đặt `s = 0` và `is_prime = True`). Hé mở **Bài 9 (`list`)**: *"Khi cần lưu danh sách điểm cả lớp hoặc balo 20 món đồ trong 1 biến thì làm thế nào?"*. |
 
 ---
 
 ## IV. NỘI DUNG TRỌNG TÂM & LỖI THƯỜNG GẶP
 
-1. **4 bước giải quyết vấn đề:** Hiểu bài toán → Phân rã thành từng phần nhỏ → Dựng khung sườn (Skeleton) → Cài đặt & kiểm thử.
-2. **Quản lý trạng thái (State):** Tập hợp tất cả biến mô tả tình huống tại một thời điểm (ví dụ `ngay`, `mau`, `thuc_an`, `nuoc_uong`).
-3. **Kẹp biên giá trị:** Không để máu hoặc thức ăn vượt quá `100` hoặc âm dưới `0` (dùng `if mau > 100: mau = 100` hoặc `min(100, ...)`).
-
-| Lỗi thường gặp | Nguyên nhân | Cách khắc phục |
+| Lỗi dễ mắc | Ví dụ sai | Cách sửa đúng |
 | :--- | :--- | :--- |
-| Nhập menu sai vẫn bị tính trôi qua 1 ngày | Không dùng `continue` khi `chon` không thuộc `1..4` | Kiểm tra hợp lệ trước, sai thì thông báo và `continue` |
-| Quên kiểm tra thua khi `thuc_an == 0` | Chỉ trừ thức ăn mà quên liên hệ sang máu | Nếu `thuc_an == 0` hoặc `nuoc_uong == 0` thì trừ mạnh `mau` |
-| Máu tăng lên 140 khi nghỉ ngơi nhiều | Quên giới hạn trần `100` | Sau khi cộng, thêm `if mau > 100: mau = 100` |
+| Quên dấu `:` cuối `if` / `for` / `while` | `if i % 2 == 0` | Thêm dấu `:` → `if i % 2 == 0:` |
+| Đặt `is_prime = True` ngoài cùng | Mọi số sau hợp số đều bị tính là `False` | Đưa `is_prime = True` vào **bên trong** `for i` |
+| Sai biên `range()` | Cần bé hơn `100` lại viết `range(2, 101)` | Bé hơn `100` → `range(2, 100)` (chạy đến `99`) |
+| Quên `end=" "` khi yêu cầu in 1 dòng | `print(i)` in mỗi số 1 dòng | `print(i, end=" ")` |
 
 ---
 
 ## V. BÀI TẬP VỀ NHÀ
 
-1. Thêm hành động thứ 5 vào game Hoang Đảo: **Câu cá** (tăng ngẫu nhiên 15–35 thức ăn).
-2. Viết chương trình **Máy bán nước tự động**: người dùng nạp tiền, chọn nước (Coca 10k, Trà xanh 12k, Nước suối 6k), kiểm tra đủ tiền, trả tiền thừa, hỏi mua tiếp hay thoát.
-3. Viết chương trình **Đổi số giây** bất kỳ (ví dụ `3665`) thành định dạng `Giờ : Phút : Giây` (`01:01:05`).
-4. Viết trò chơi **Kéo – Búa – Bao** đấu với máy (5 hiệp, tính tỉ số Thắng / Hòa / Thua).
-5. *(Nâng cao)* Thiết kế một **Mini ATM** hoàn chỉnh: đăng nhập mã PIN (tối đa 3 lần), menu 4 chức năng (Xem số dư, Nạp tiền, Rút tiền có kiểm tra số dư, Thoát).
+1. *(Bắt buộc — Cả lớp)* Tự gõ lại không nhìn gợi ý **Bài 3** (In & tính tổng các số nguyên tố bé hơn `N` với `N = 50` và `N = 100`).
+2. *(Bắt buộc — Cả lớp)* Ôn lại 12 câu trắc nghiệm ở Tab 3 (bấm `🔄 Làm lại` cho đến khi đạt `12 / 12`).
+3. *(Tự chọn — Bạn giỏi)* Hoàn thiện **Bài 4 (Máy bán nước)** hoặc **Bài 5 (Game Sinh Tồn Trên Hoang Đảo)** trong Tab 4.
