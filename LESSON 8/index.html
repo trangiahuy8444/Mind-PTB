@@ -26,6 +26,12 @@
     .trace-line .ln { width:34px; text-align:right; padding-right:10px; color:#64748b; user-select:none; flex-shrink:0; }
     .trace-line.active { background:#1e3a8a; border-left-color:#38bdf8; }
     .step-counter { font-size:13px; font-weight:700; color:#047857; background:#d1fae5; padding:4px 10px; border-radius:20px; }
+    .step4-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:10px; margin:12px 0; }
+    .step4-item { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px; font-size:13.5px; color:#334155; line-height:1.55; }
+    .step4-tag { display:inline-block; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; margin-bottom:5px; }
+    .tag-b1 { background:#dbeafe; color:#1d4ed8; }
+    .tag-b2 { background:#fef3c7; color:#b45309; }
+    .tag-b4 { background:#dcfce7; color:#15803d; }
   </style>
   <link rel="stylesheet" href="../assets/css/ptb-visuals.css">
   <script src="../assets/js/ptb-flow.js" defer></script>
@@ -508,30 +514,47 @@ while i &lt; 10:
     </div>
 
     <!-- =========================================================================
-         TAB 4: BÀI TẬP THỰC HÀNH PHÂN TẦNG (VS CODE · KHÔNG ĐÁP ÁN)
+         TAB 4: BÀI TẬP THỰC HÀNH PHÂN TẦNG 4 BƯỚC (VS CODE · KHÔNG ĐÁP ÁN)
          ========================================================================= -->
     <div id="pane-practice" class="tab-pane" hidden>
 
       <div class="alert alert-info" style="margin-bottom:18px;">
         <span>💻</span>
         <div>
-          <strong>Thực hành theo 3 chặng ngắn trên VS Code (32 phút):</strong> Mở file <code>bai8.py</code> và bấm <strong>▶ Run</strong>.<br>
-          • <strong>Chặng 1 (8 phút):</strong> Cả lớp làm đồng loạt <strong>Bài 1</strong>.<br>
-          • <strong>Chặng 2 (18 phút):</strong> Làm &amp; giơ tay để thầy chạy thử từng bài — nhóm yếu hoàn thành <strong>Bài 2</strong> và <strong>Bài 3</strong> (thử <code>N = 20</code> rồi <code>N = 100</code>); các bạn làm nhanh qua <strong>Cấp 3 (Bài 4–5)</strong>.<br>
-          • <strong>Chặng 3 (6 phút):</strong> Thầy chiếu VS Code chữa lỗi chung toàn lớp.
+          <strong>Thực hành Quy Trình 4 Bước trên VS Code (10 bài · 3 cấp độ):</strong> Mỗi bài đều trình bày rõ <strong>B1 (Input/Output) → B2 (Chia mảnh) → B3 (Khung sườn trong mục gợi ý) → B4 (Test &amp; soát lỗi)</strong>. Học sinh gõ trực tiếp vào file <code>bai8.py</code> và bấm <strong>▶ Run</strong>.<br>
+          • <strong>Cấp 1 — Làm nóng &amp; Nền tảng (Bài 1–3):</strong> Cả lớp làm đồng loạt Bài 1 (8 phút), sau đó hoàn thành Bài 2–3.<br>
+          • <strong>Cấp 2 — Trọng tâm Quy trình 4 Bước (Bài 4–7):</strong> Ghép vòng lặp lồng nhau, biến cờ, biến đếm &amp; tổng (trọng tâm <strong>Bài 6</strong> và <strong>Bài 7</strong>).<br>
+          • <strong>Cấp 3 — Mini-Project Nhiều Mảnh Ghép (Bài 8–10):</strong> Tự lắp ghép trò chơi &amp; ứng dụng hoàn chỉnh (Oẳn Tù Tì, Máy Bán Nước, Sinh Tồn Hoang Đảo).
         </div>
       </div>
 
+      <!-- BÀI 1 -->
       <div class="exercise-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
           <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 1: In Ngang &amp; Tính Tổng Các Số Chia Hết Cho 3</h3>
           <span class="badge-level badge-easy">Cấp 1 · ⏱ 8 phút đồng loạt</span>
         </div>
-        <p style="font-size:14px; color:#475569;">Copy đoạn Starter Code dưới đây vào <strong>VS Code</strong> và điền vào <code>___</code> để in tất cả các số chia hết cho <code>3</code> từ <code>1</code> đến <code>n</code> trên cùng 1 dòng (<code>end=" "</code>), rồi xuống dòng in tổng của chúng.</p>
-        <table class="testcase-table"><thead><tr><th>Input mẫu</th><th>Output mẫu</th></tr></thead>
-          <tbody><tr><td><code>10</code></td><td><code>3 6 9</code><br><code>Tong: 18</code></td></tr></tbody></table>
-        <div class="code-box" style="margin:12px 0 0;">
-          <div class="code-header"><span>starter_b1.py (Copy vào VS Code và điền chỗ trống)</span><button class="btn-copy" data-target="l8-st1">Sao chép</button></div>
+        <div class="step4-grid">
+          <div class="step4-item">
+            <span class="step4-tag tag-b1">🔍 B1 · Hiểu đề &amp; I/O</span><br>
+            <strong>Input:</strong> Số nguyên dương <code>n</code>.<br>
+            <strong>Output:</strong> Dòng 1 in ngang các số chia hết cho <code>3</code> từ <code>1..n</code> (<code>end=" "</code>); dòng 2 in <code>Tong: ...</code>.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b2">🧩 B2 · Chia nhỏ mảnh ghép</span><br>
+            • Mảnh 1: Nhập <code>n</code>, tạo <code>s = 0</code>.<br>
+            • Mảnh 2: Duyệt <code>i</code> từ <code>1</code> đến <code>n</code>.<br>
+            • Mảnh 3: Nếu <code>i % 3 == 0</code> → in ngang &amp; cộng vào <code>s</code>.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b4">✅ B4 · Test &amp; Soát lỗi</span><br>
+            • <code>n = 10</code> → <code>3 6 9</code> / <code>Tong: 18</code><br>
+            • <code>n = 12</code> → <code>3 6 9 12</code> / <code>Tong: 30</code><br>
+            <em>Soát:</em> Đã viết <code>n + 1</code> trong <code>range</code> chưa?
+          </div>
+        </div>
+        <div class="code-box" style="margin:10px 0 0;">
+          <div class="code-header"><span>starter_b1.py (B3 · Khung sườn điền chỗ trống — Copy vào VS Code)</span><button class="btn-copy" data-target="l8-st1">Sao chép</button></div>
           <div class="code-editor-area"><textarea id="l8-st1" readonly style="min-height:150px;">n = int(input("Nhập n: "))
 s = ___
 for i in range(1, ___):
@@ -542,41 +565,207 @@ print("\nTong:", s)</textarea></div>
         </div>
       </div>
 
+      <!-- BÀI 2 -->
       <div class="exercise-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
           <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 2: Luyện 2 Mẫu Code Lặp Kết Hợp Chuỗi &amp; Điều Khiển Luồng</h3>
           <span class="badge-level badge-easy">Cấp 1 · Bắt buộc</span>
         </div>
-        <p style="font-size:14px; color:#475569;">Gõ vào <strong>VS Code</strong> và chạy kiểm chứng 2 yêu cầu ngắn dưới đây:</p>
-        <ul style="padding-left:18px; font-size:14px; color:#334155; line-height:1.7; margin:8px 0;">
-          <li><strong>Phần A:</strong> Dùng <code>for</code> và phép nhân chuỗi <code>str(i) * 4</code> để in 4 dòng: <code>1111</code>, <code>2222</code>, <code>3333</code>, <code>4444</code>.</li>
-          <li><strong>Phần B:</strong> Bắt đầu <code>i = 0</code>, dùng <code>while i &lt; 10:</code> (tăng <code>i += 1</code> ở đầu), bỏ qua số <code>4</code> bằng <code>continue</code>, in ngang <code>end=" "</code>, và dừng ngay <strong>sau khi</strong> in số <code>7</code> bằng <code>break</code>.</li>
-        </ul>
-        <table class="testcase-table"><thead><tr><th>Phần</th><th>Output chuẩn</th></tr></thead>
-          <tbody><tr><td>Phần A</td><td><code>1111</code> / <code>2222</code> / <code>3333</code> / <code>4444</code></td></tr><tr><td>Phần B</td><td><code>1 2 3 5 6 7</code></td></tr></tbody></table>
+        <div class="step4-grid">
+          <div class="step4-item">
+            <span class="step4-tag tag-b1">🔍 B1 · Hiểu đề &amp; I/O</span><br>
+            <strong>Phần A:</strong> In 4 dòng <code>1111</code>, <code>2222</code>, <code>3333</code>, <code>4444</code>.<br>
+            <strong>Phần B:</strong> Lặp <code>while</code> từ <code>1</code> đến <code>10</code>, bỏ <code>4</code>, dừng sau khi in <code>7</code>.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b2">🧩 B2 · Chia nhỏ mảnh ghép</span><br>
+            • Mảnh A: Vòng <code>for i in range(1, 5)</code> + nhân chuỗi <code>str(i) * 4</code>.<br>
+            • Mảnh B1: <code>i = 0</code>, đầu vòng tăng <code>i += 1</code>.<br>
+            • Mảnh B2: <code>continue</code> khi <code>i == 4</code>; <code>break</code> sau khi in <code>7</code>.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b4">✅ B4 · Test &amp; Soát lỗi</span><br>
+            • Phần A: Đúng 4 dòng đều có 4 chữ số.<br>
+            • Phần B: <code>1 2 3 5 6 7</code><br>
+            <em>Soát:</em> Tăng <code>i += 1</code> trước <code>continue</code> để tránh lặp vô tận!
+          </div>
+        </div>
         <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
-          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Gợi ý từng bước</summary>
-          <ol style="padding-left:18px; margin-top:8px; font-size:13.5px; color:#334155; line-height:1.65;">
-            <li>Phần A: <code>for i in range(1, 5):</code> rồi <code>print(str(i) * 4)</code>.</li>
-            <li>Phần B: Đặt <code>if i == 4: continue</code> trước lệnh <code>print</code>, và đặt <code>if i == 7: break</code> <strong>sau</strong> lệnh <code>print</code>.</li>
-          </ol>
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Bước 3 · Khung Sườn &amp; Gợi Ý Code (tự gõ tay vào VS Code)</summary>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; margin-top:10px; user-select:none; -webkit-user-select:none; overflow-x:auto;"># Phần A
+for i in range(1, ___):
+    print(str(i) * ___)
+
+# Phần B
+i = 0
+while i &lt; 10:
+    i += 1
+    if i == 4:
+        ___
+    print(i, end=" ")
+    if i == 7:
+        ___</pre>
         </details>
       </div>
 
+      <!-- BÀI 3 -->
+      <div class="exercise-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 3: Vẽ Tam Giác Sao Vuông Cân N Dòng &amp; Đếm Tổng Số Sao</h3>
+          <span class="badge-level badge-easy">Cấp 1 · Lặp lồng nhau cơ bản</span>
+        </div>
+        <div class="step4-grid">
+          <div class="step4-item">
+            <span class="step4-tag tag-b1">🔍 B1 · Hiểu đề &amp; I/O</span><br>
+            <strong>Input:</strong> Số nguyên dương <code>n</code> (số dòng).<br>
+            <strong>Output:</strong> Dòng thứ <code>i</code> in <code>i</code> dấu <code>*</code>; dòng cuối in tổng số dấu <code>*</code> đã vẽ.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b2">🧩 B2 · Chia nhỏ mảnh ghép</span><br>
+            • Mảnh 1: Nhập <code>n</code>, tạo <code>tong_sao = 0</code>.<br>
+            • Mảnh 2 (vòng ngoài): Duyệt từng dòng <code>i</code> từ <code>1</code> đến <code>n</code>.<br>
+            • Mảnh 3 (vòng trong): In <code>i</code> dấu <code>*</code> trên 1 dòng, tăng <code>tong_sao += 1</code> mỗi lần in, xong 1 dòng thì <code>print()</code>.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b4">✅ B4 · Test &amp; Soát lỗi</span><br>
+            • <code>n = 4</code> → 4 dòng sao, <code>Tong sao: 10</code><br>
+            • <code>n = 6</code> → 6 dòng sao, <code>Tong sao: 21</code><br>
+            • <code>n = 10</code> → 10 dòng sao, <code>Tong sao: 55</code><br>
+            <em>Soát:</em> Quên <code>print()</code> sau vòng trong thì toàn bộ sao bị dính 1 hàng!
+          </div>
+        </div>
+        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Bước 3 · Khung Sườn &amp; Gợi Ý Code (tự gõ tay vào VS Code)</summary>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; margin-top:10px; user-select:none; -webkit-user-select:none; overflow-x:auto;">n = int(input("Nhập n: "))
+tong_sao = 0
+for i in range(1, n + 1):
+    for j in range(1, ___):
+        print("*", end="")
+        tong_sao += ___
+    print()  # Xuống dòng sau khi xong hàng i
+print("Tong sao:", tong_sao)</pre>
+        </details>
+      </div>
+
+      <!-- BÀI 4 -->
+      <div class="exercise-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 4: Bảng Cửu Chương Chọn Lọc &amp; Đếm Tích Chẵn</h3>
+          <span class="badge-level badge-medium">Cấp 2 · Quy trình 4 bước</span>
+        </div>
+        <div class="step4-grid">
+          <div class="step4-item">
+            <span class="step4-tag tag-b1">🔍 B1 · Hiểu đề &amp; I/O</span><br>
+            <strong>Input:</strong> Hai số nguyên <code>a</code>, <code>b</code> (<code>2 &lt;= a &lt;= b &lt;= 9</code>).<br>
+            <strong>Output:</strong> In các bảng cửu chương từ <code>a</code> đến <code>b</code> (bỏ qua dòng nhân với <code>5</code> bằng <code>continue</code>), cuối cùng in số phép tính đã in &amp; số tích chẵn.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b2">🧩 B2 · Chia nhỏ mảnh ghép</span><br>
+            • Mảnh 1: Nhập <code>a, b</code>; tạo <code>so_dong = 0</code>, <code>tich_chan = 0</code>.<br>
+            • Mảnh 2: Vòng ngoài duyệt bảng <code>i</code> từ <code>a..b</code>; vòng trong duyệt <code>j</code> từ <code>1..10</code>.<br>
+            • Mảnh 3: Nếu <code>j == 5: continue</code>; ngược lại in <code>i x j = tich</code> và đếm tích chẵn.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b4">✅ B4 · Test &amp; Soát lỗi</span><br>
+            • <code>a = 2, b = 3</code> → <code>So phep tinh: 18</code>, <code>Tich chan: 14</code><br>
+            • <code>a = 4, b = 4</code> → <code>So phep tinh: 9</code>, <code>Tich chan: 9</code><br>
+            <em>Soát:</em> Đã đặt <code>if j == 5: continue</code> trước khi in và đếm chưa?
+          </div>
+        </div>
+        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Bước 3 · Khung Sườn &amp; Gợi Ý Code (tự gõ tay vào VS Code)</summary>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; margin-top:10px; user-select:none; -webkit-user-select:none; overflow-x:auto;">a = int(input("Nhập a: "))
+b = int(input("Nhập b: "))
+so_dong = 0
+tich_chan = 0
+for i in range(a, b + 1):
+    print("--- Bảng", i, "---")
+    for j in range(1, 11):
+        if j == 5:
+            ___
+        tich = i * j
+        print(i, "x", j, "=", tich)
+        so_dong += 1
+        if tich % 2 == ___:
+            tich_chan += 1
+print("So phep tinh:", so_dong)
+print("Tich chan:", tich_chan)</pre>
+        </details>
+      </div>
+
+      <!-- BÀI 5 -->
+      <div class="exercise-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 5: Tìm Số Chính Phương &amp; Tính Tổng Trong Đoạn [A, B]</h3>
+          <span class="badge-level badge-medium">Cấp 2 · Quy trình 4 bước</span>
+        </div>
+        <div class="step4-grid">
+          <div class="step4-item">
+            <span class="step4-tag tag-b1">🔍 B1 · Hiểu đề &amp; I/O</span><br>
+            <strong>Input:</strong> Hai số nguyên dương <code>a, b</code> (<code>a &lt;= b</code>).<br>
+            <strong>Output:</strong> In ngang các <strong>số chính phương</strong> (<code>x = k * k</code>) trong đoạn <code>[a, b]</code>, dòng dưới in tổng của chúng.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b2">🧩 B2 · Chia nhỏ mảnh ghép</span><br>
+            • Mảnh 1: Duyệt từng ứng viên <code>x</code> từ <code>a</code> đến <code>b</code>.<br>
+            • Mảnh 2: Đặt cờ <code>la_cp = False</code>, duyệt <code>k</code> từ <code>1</code> đến <code>x</code>.<br>
+            • Mảnh 3: Nếu <code>k * k == x</code> → bật cờ và <code>break</code>; nếu <code>k * k &gt; x</code> → <code>break</code> sớm cho nhanh!
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b4">✅ B4 · Test &amp; Soát lỗi</span><br>
+            • <code>a = 1, b = 20</code> → <code>1 4 9 16</code> / <code>Tong: 30</code><br>
+            • <code>a = 10, b = 50</code> → <code>16 25 36 49</code> / <code>Tong: 126</code><br>
+            <em>Soát:</em> Đã reset <code>la_cp = False</code> bên trong vòng <code>x</code> chưa?
+          </div>
+        </div>
+        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Bước 3 · Khung Sườn &amp; Gợi Ý Code (tự gõ tay vào VS Code)</summary>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; margin-top:10px; user-select:none; -webkit-user-select:none; overflow-x:auto;">a = int(input("Nhập a: "))
+b = int(input("Nhập b: "))
+tong = 0
+for x in range(a, b + 1):
+    la_cp = False
+    for k in range(1, x + 1):
+        if k * k == x:
+            la_cp = True
+            ___
+        if k * k &gt; x:
+            break
+    if la_cp:
+        print(x, end=" ")
+        tong += ___
+print("\nTong:", tong)</pre>
+        </details>
+      </div>
+
+      <!-- BÀI 6 -->
       <div class="exercise-box" style="border:2px solid #2563eb; background:#f0f9ff;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài 3: In &amp; Tính Tổng Các Số Nguyên Tố Bé Hơn N</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:18px; font-weight:800; color:#1e40af;">Bài 6: In &amp; Tính Tổng Các Số Nguyên Tố Bé Hơn N</h3>
           <span class="badge-level badge-medium">Cấp 2 · ⭐ Trọng tâm buổi học</span>
         </div>
-        <p style="font-size:14px; color:#334155;">Áp dụng quy trình 4 bước vừa học (ghép 3 mảnh ở Tab 1): nhập số nguyên <code>N</code> (hoặc gán <code>N = 20</code> rồi đổi thành <code>100</code>), in ra tất cả các <strong>số nguyên tố bé hơn <code>N</code></strong> trên cùng một dòng (<code>end=" "</code>) và tính tổng của chúng.</p>
-        <table class="testcase-table"><thead><tr><th>Giá trị N</th><th>Output chuẩn để tự đối chiếu</th></tr></thead>
-          <tbody>
-            <tr><td><code>N = 20</code></td><td><code>2 3 5 7 11 13 17 19</code><br><code>Tong: 77</code></td></tr>
-            <tr><td><code>N = 50</code></td><td><code>2 3 5 7 11 13 17 19 23 29 31 37 41 43 47</code><br><code>Tong: 328</code></td></tr>
-            <tr><td><code>N = 100</code></td><td>25 số nguyên tố từ <code>2</code> đến <code>97</code><br><code>Tong: 1060</code></td></tr>
-          </tbody></table>
+        <div class="step4-grid">
+          <div class="step4-item" style="background:#ffffff;">
+            <span class="step4-tag tag-b1">🔍 B1 · Hiểu đề &amp; I/O</span><br>
+            <strong>Input:</strong> Số nguyên <code>N</code> (nhập từ bàn phím).<br>
+            <strong>Output:</strong> Dòng 1 in ngang tất cả số nguyên tố <code>&lt; N</code>; dòng 2 in <code>Tong: ...</code>.
+          </div>
+          <div class="step4-item" style="background:#ffffff;">
+            <span class="step4-tag tag-b2">🧩 B2 · Chia nhỏ 3 mảnh (Tab 1)</span><br>
+            • Mảnh 1: Duyệt từng ứng viên <code>i</code> trong <code>range(2, N)</code>.<br>
+            • Mảnh 2: Đặt cờ <code>is_prime = True</code>, thử chia <code>j</code> từ <code>2..i-1</code>.<br>
+            • Mảnh 3: Nếu <code>is_prime</code> còn <code>True</code> → cộng vào <code>s</code> và in ngang.
+          </div>
+          <div class="step4-item" style="background:#ffffff;">
+            <span class="step4-tag tag-b4">✅ B4 · Test &amp; Soát lỗi</span><br>
+            • <code>N = 20</code> → <code>2 3 5 7 11 13 17 19</code> / <code>Tong: 77</code><br>
+            • <code>N = 50</code> → 15 số / <code>Tong: 328</code><br>
+            • <code>N = 100</code> → 25 số (2..97) / <code>Tong: 1060</code><br>
+            <em>Soát:</em> Đặt <code>is_prime = True</code> BÊN TRONG vòng <code>i</code>!
+          </div>
+        </div>
         <details style="background:#ffffff; padding:12px; border-radius:8px; border:1px solid #bae6fd;">
-          <summary style="font-weight:700; color:#1e40af; cursor:pointer;">🧭 Gợi ý khung code 4 bước (mở khi bí — tự gõ tay vào VS Code)</summary>
+          <summary style="font-weight:700; color:#1e40af; cursor:pointer;">🧭 Bước 3 · Khung Sườn &amp; Gợi Ý Code (mở khi bí — tự gõ tay vào VS Code)</summary>
           <pre style="background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; margin-top:10px; user-select:none; -webkit-user-select:none; overflow-x:auto;">N = int(input("Nhập N: "))
 s = ___
 for i in range(2, ___):
@@ -592,27 +781,193 @@ print("\nTong:", s)</pre>
         </details>
       </div>
 
+      <!-- BÀI 7 -->
       <div class="exercise-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 4: Máy Bán Nước Tự Động</h3>
-          <span class="badge-level badge-hard">Cấp 3 · ⭐ Thử thách nhóm giỏi</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 7: Tìm Các Số Hoàn Hảo Bé Hơn N (Mở Rộng Từ Bài 6)</h3>
+          <span class="badge-level badge-medium">Cấp 2 · Quy trình 4 bước</span>
         </div>
-        <p style="font-size:14px; color:#475569;">Người dùng nạp số tiền ban đầu. Chương trình lặp menu: <code>1. Coca (10000đ)</code>, <code>2. Trà xanh (12000đ)</code>, <code>3. Nước suối (6000đ)</code>, <code>0. Thoát &amp; nhận tiền thừa</code>. Kiểm tra đủ tiền mới trừ; chọn sai số thì dùng <code>continue</code> để không trừ tiền.</p>
+        <div class="step4-grid">
+          <div class="step4-item">
+            <span class="step4-tag tag-b1">🔍 B1 · Hiểu đề &amp; I/O</span><br>
+            <strong>Định nghĩa:</strong> Số hoàn hảo là số có tổng các ước thực sự (bé hơn chính nó) bằng chính nó (vd: <code>6 = 1 + 2 + 3</code>).<br>
+            <strong>Output:</strong> In ngang các số hoàn hảo <code>&lt; N</code> và đếm số lượng.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b2">🧩 B2 · Chia nhỏ 3 mảnh (giống Bài 6)</span><br>
+            • Mảnh 1: Duyệt ứng viên <code>i</code> từ <code>2</code> đến <code>N - 1</code>.<br>
+            • Mảnh 2: Thay biến cờ bằng <code>tong_uoc = 0</code>; duyệt <code>j</code> từ <code>1..i-1</code>, nếu <code>i % j == 0</code> thì <code>tong_uoc += j</code>.<br>
+            • Mảnh 3: Xong vòng <code>j</code>, nếu <code>tong_uoc == i</code> → in <code>i</code> và tăng <code>dem += 1</code>.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b4">✅ B4 · Test &amp; Soát lỗi</span><br>
+            • <code>N = 30</code> → <code>6 28</code> (<code>So luong: 2</code>)<br>
+            • <code>N = 500</code> → <code>6 28 496</code> (<code>So luong: 3</code>)<br>
+            <em>Soát:</em> Quên reset <code>tong_uoc = 0</code> trong vòng <code>i</code> là lỗi phổ biến nhất!
+          </div>
+        </div>
         <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
-          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Gợi ý ý tưởng</summary>
-          <p style="margin-top:8px; font-size:13.5px; color:#334155;">Dùng <code>while True:</code>, kiểm tra <code>chon == 0</code> thì in tiền thừa và <code>break</code>. Dùng <code>if/elif</code> để xác định biến <code>gia</code>, nhánh <code>else</code> thì <code>continue</code>. Cuối vòng kiểm tra <code>if tien &gt;= gia:</code> mới trừ tiền.</p>
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Bước 3 · Khung Sườn &amp; Gợi Ý Code (tự gõ tay vào VS Code)</summary>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; margin-top:10px; user-select:none; -webkit-user-select:none; overflow-x:auto;">N = int(input("Nhập N: "))
+dem = 0
+for i in range(2, N):
+    tong_uoc = ___
+    for j in range(1, i):
+        if i % j == 0:
+            tong_uoc += ___
+    if tong_uoc == i:
+        print(i, end=" ")
+        dem += 1
+print("\nSo luong:", dem)</pre>
         </details>
       </div>
 
-      <div class="exercise-box" style="border:2px solid #16a34a;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:18px; font-weight:800; color:#15803d;">Bài 5: Hoàn Thiện Game &quot;Sinh Tồn Trên Hoang Đảo&quot;</h3>
+      <!-- BÀI 8 -->
+      <div class="exercise-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 8: Game Oẳn Tù Tì (Kéo – Búa – Bao) Đấu Với Máy 5 Ván</h3>
+          <span class="badge-level badge-hard">Cấp 3 · Mini-Project</span>
+        </div>
+        <div class="step4-grid">
+          <div class="step4-item">
+            <span class="step4-tag tag-b1">🔍 B1 · Hiểu đề &amp; I/O</span><br>
+            <strong>Input:</strong> Mỗi ván người chơi chọn <code>1</code> (Kéo), <code>2</code> (Búa), <code>3</code> (Bao). Máy chọn ngẫu nhiên <code>1..3</code>.<br>
+            <strong>Output:</strong> Kết quả từng ván, dừng sớm nếu có bên đạt <code>3</code> điểm, in tỷ số chung cuộc sau tối đa 5 ván.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b2">🧩 B2 · Chia nhỏ mảnh ghép</span><br>
+            • Mảnh 1: <code>diem_ban = 0</code>, <code>diem_may = 0</code>, <code>van = 1</code>.<br>
+            • Mảnh 2: Lặp <code>while van &lt;= 5 and diem_ban &lt; 3 and diem_may &lt; 3:</code>.<br>
+            • Mảnh 3: Nhập sai <code>1..3</code> → báo lỗi &amp; <code>continue</code> (không tăng <code>van</code>); xử lý Hòa / Thắng / Thua và tăng <code>van += 1</code>.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b4">✅ B4 · Test &amp; Soát lỗi</span><br>
+            • Nhập số <code>9</code> → Phải bắt nhập lại đúng ván đó, không mất lượt.<br>
+            • Một bên chạm <code>3</code> điểm ở ván 3 → Phải dừng ngay, không hỏi ván 4.<br>
+            <em>Soát:</em> Đã <code>import random</code> ở dòng đầu file chưa?
+          </div>
+        </div>
+        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Bước 3 · Khung Sườn &amp; Gợi Ý Code (tự gõ tay vào VS Code)</summary>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; margin-top:10px; user-select:none; -webkit-user-select:none; overflow-x:auto;">import random
+diem_ban = 0
+diem_may = 0
+van = 1
+while van &lt;= 5 and diem_ban &lt; 3 and diem_may &lt; 3:
+    ban = int(input("Ván " + str(van) + " (1:Kéo, 2:Búa, 3:Bao): "))
+    if ban &lt; 1 or ban &gt; 3:
+        print("Chọn sai! Nhập lại.")
+        ___
+    may = random.randint(1, 3)
+    if ban == may:
+        print("Hòa!")
+    elif (ban == 1 and may == 3) or (ban == 2 and may == 1) or (ban == 3 and may == 2):
+        diem_ban += 1
+        print("Bạn thắng ván này!")
+    else:
+        diem_may += 1
+        print("Máy thắng ván này!")
+    van += ___
+print("Tỷ số:", diem_ban, "-", diem_may)</pre>
+        </details>
+      </div>
+
+      <!-- BÀI 9 -->
+      <div class="exercise-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:18px; font-weight:800; color:var(--navy);">Bài 9: Máy Bán Nước Tự Động Có Giỏ Hàng &amp; Tiền Thừa</h3>
           <span class="badge-level badge-hard">Cấp 3 · ⭐ Thử thách nhóm giỏi</span>
         </div>
-        <p style="font-size:14px; color:#475569;">Từ bản rút gọn ở Tab 2 (Mô phỏng &amp; Code Lab), hoàn thiện game Hoang Đảo 7 ngày với 4 hành động (Săn, Tìm nước, Nghỉ, Chặt gỗ đóng bè), có bão tố ngẫu nhiên 20% (<code>random.randint(1, 5) == 1</code>) và tự động kẹp chỉ số trong <code>0..100</code>.</p>
+        <div class="step4-grid">
+          <div class="step4-item">
+            <span class="step4-tag tag-b1">🔍 B1 · Hiểu đề &amp; I/O</span><br>
+            <strong>Input:</strong> Số tiền nạp ban đầu, rồi chọn menu lặp: <code>1. Coca (10000)</code>, <code>2. Trà xanh (12000)</code>, <code>3. Nước suối (6000)</code>, <code>0. Thoát</code>.<br>
+            <strong>Output:</strong> Kiểm tra đủ tiền mới bán &amp; tăng số chai đã mua; khi thoát in tổng số chai &amp; tiền thừa.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b2">🧩 B2 · Chia nhỏ mảnh ghép</span><br>
+            • Mảnh 1: Nhập <code>tien</code>, khởi tạo <code>so_chai = 0</code>.<br>
+            • Mảnh 2: Vòng <code>while True:</code> in menu; nếu <code>chon == 0: break</code>.<br>
+            • Mảnh 3: Ánh xạ <code>chon</code> → <code>gia</code> (sai số thì <code>continue</code>); kiểm tra <code>if tien &gt;= gia:</code> để trừ tiền &amp; tăng <code>so_chai</code>.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b4">✅ B4 · Test &amp; Soát lỗi</span><br>
+            • Nạp <code>20000</code>, chọn <code>1</code> (còn <code>10000</code>), chọn <code>2</code> → báo không đủ tiền, vẫn còn <code>10000</code>, mua được <code>3</code> (còn <code>4000</code>).<br>
+            • Chọn <code>9</code> → báo sai &amp; không bị trừ tiền.
+          </div>
+        </div>
         <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
-          <summary style="font-weight:700; color:#15803d; cursor:pointer;">🧭 Gợi ý ý tưởng</summary>
-          <p style="margin-top:8px; font-size:13.5px; color:#334155;">Dùng vòng lặp <code>while ngay &lt;= 7 and mau &gt; 0 and go &lt; 4:</code>. Sau khi cập nhật chỉ số theo lựa chọn, trừ mỗi ngày <code>5</code> thức ăn &amp; nước, dùng <code>max(0, min(100, ...))</code> để kẹp biên, rồi kiểm tra thắng/thua ngoài vòng lặp.</p>
+          <summary style="font-weight:700; color:#2563eb; cursor:pointer;">🧭 Bước 3 · Khung Sườn &amp; Gợi Ý Code (tự gõ tay vào VS Code)</summary>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; margin-top:10px; user-select:none; -webkit-user-select:none; overflow-x:auto;">tien = int(input("Nạp tiền (đ): "))
+so_chai = 0
+while True:
+    print("\nSố dư:", tien, "đ | 1.Coca(10k) 2.Trà(12k) 3.Suối(6k) 0.Thoát")
+    chon = int(input("Chọn món: "))
+    if chon == 0:
+        ___
+    elif chon == 1: gia = 10000
+    elif chon == 2: gia = 12000
+    elif chon == 3: gia = 6000
+    else:
+        print("Lựa chọn không hợp lệ!")
+        ___
+    if tien &gt;= gia:
+        tien -= gia
+        so_chai += 1
+        print("Đã xuất chai! Còn lại:", tien)
+    else:
+        print("Không đủ tiền!")
+print("Tổng chai:", so_chai, "| Tiền thừa:", tien)</pre>
+        </details>
+      </div>
+
+      <!-- BÀI 10 -->
+      <div class="exercise-box" style="border:2px solid #16a34a;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:18px; font-weight:800; color:#15803d;">Bài 10: Hoàn Thiện Game &quot;Sinh Tồn Trên Hoang Đảo&quot;</h3>
+          <span class="badge-level badge-hard">Cấp 3 · ⭐ Tổng hợp từ Tab 2</span>
+        </div>
+        <div class="step4-grid">
+          <div class="step4-item">
+            <span class="step4-tag tag-b1">🔍 B1 · Hiểu đề &amp; I/O</span><br>
+            <strong>Khởi tạo:</strong> <code>ngay = 1</code>, <code>mau = 80</code>, <code>an = 60</code>, <code>nuoc = 60</code>, <code>go = 0</code>.<br>
+            <strong>Mục tiêu:</strong> Đủ <code>4</code> gỗ đóng bè hoặc sống sót hết <code>7</code> ngày với <code>mau &gt; 0</code>.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b2">🧩 B2 · Chia nhỏ mảnh ghép</span><br>
+            • Mảnh 1: Vòng lặp <code>while ngay &lt;= 7 and mau &gt; 0 and go &lt; 4:</code>.<br>
+            • Mảnh 2: Chọn 4 hành động (1.Săn <code>an+25</code> · 2.Tìm nước <code>nuoc+30</code> · 3.Nghỉ <code>mau+20</code> · 4.Chặt gỗ <code>go+1, mau-10</code>).<br>
+            • Mảnh 3: Bão tố 20% (<code>random.randint(1,5)==1</code>), tiêu hao <code>5</code> ăn &amp; nước/ngày, phạt đói/khát, kẹp biên <code>0..100</code>.
+          </div>
+          <div class="step4-item">
+            <span class="step4-tag tag-b4">✅ B4 · Test &amp; Soát lỗi</span><br>
+            • Test 1: Chọn <code>4</code> liên tục → thắng sớm ở ngày 4 nhờ đủ <code>4</code> gỗ.<br>
+            • Test 2: Kiểm tra xem <code>mau/an/nuoc</code> có bao giờ vượt <code>100</code> hoặc âm <code>&lt; 0</code> không (dùng <code>max(0, min(100, ...))</code>).
+          </div>
+        </div>
+        <details style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+          <summary style="font-weight:700; color:#15803d; cursor:pointer;">🧭 Bước 3 · Khung Sườn &amp; Gợi Ý Code (nâng cấp từ Code Lab Tab 2)</summary>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; margin-top:10px; user-select:none; -webkit-user-select:none; overflow-x:auto;">import random
+ngay, mau, an, nuoc, go = 1, 80, 60, 60, 0
+while ngay &lt;= 7 and mau &gt; 0 and go &lt; 4:
+    print(f"\n=== NGÀY {ngay} | Máu:{mau} Ăn:{an} Nước:{nuoc} Gỗ:{go}/4 ===")
+    chon = int(input("1.Săn  2.Nước  3.Nghỉ  4.Chặt gỗ: "))
+    if chon == 1: an += 25
+    elif chon == 2: nuoc += 30
+    elif chon == 3: mau += 20
+    elif chon == 4: go += 1; mau -= 10
+    else: print("Sai lệnh!")
+    if random.randint(1, 5) == 1:
+        print("⛈️ BÃO TỐ! Máu -15"); mau -= 15
+    an -= 5; nuoc -= 5
+    if an &lt;= 0 or nuoc &lt;= 0: mau -= 15
+    mau = max(0, min(100, mau))
+    an = max(0, min(100, an))
+    nuoc = max(0, min(100, nuoc))
+    ngay += 1
+if go &gt;= 4: print("🎉 ĐÓNG BÈ THÀNH CÔNG!")
+elif mau &gt; 0: print("🚁 ĐƯỢC GIẢI CỨU SAU 7 NGÀY!")
+else: print("💀 GỤC NGÃ TRÊN HOANG ĐẢO...")</pre>
         </details>
       </div>
 
