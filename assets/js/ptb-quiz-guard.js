@@ -1,12 +1,17 @@
 /* Chế độ giám sát khi học sinh làm trắc nghiệm (Tab 3):
-   - Bật toàn màn hình (Fullscreen)
-   - Cảnh báo khi chuyển tab / rời cửa sổ (đếm số lần + modal cảnh báo)
-   - Chặn sao chép, bôi đen, chuột phải và phím tắt mở Inspect / DevTools
-   - Cho phép học sinh bấm "Dừng làm trắc nghiệm" hoặc chuyển sang tab/bài học khác bất cứ lúc nào
-     để tắt chế độ giám sát và học tiếp bình thường. */
+   - Mặc định ẩn toàn bộ câu hỏi cho tới khi học sinh bấm "Bắt đầu làm bài (Toàn màn hình)"
+     (trừ khi mở với ?gv=1 để giáo viên chiếu TV Mode chữa bài).
+   - Trong lúc làm bài: bật Toàn màn hình, chặn sao chép / bôi đen / chuột phải / Inspect,
+     cảnh báo & đếm số lần chuyển tab / mất focus.
+   - Nếu thoát toàn màn hình khi chưa hoàn thành đủ câu hỏi: hủy toàn bộ bài làm,
+     đặt lại điểm 0/0, khóa ẩn đề để làm lại từ đầu.
+   - Cho phép bấm "Dừng làm trắc nghiệm" hoặc chuyển sang tab / bài khác bất cứ lúc nào
+     để thoát giám sát và học các nội dung khác bình thường. */
 (function () {
+  var isTeacherMode = /[?&]gv=1\b/.test(window.location.search || "");
   var active = false;
-  var userStopped = false;
+  var pendingStart = false;
+  var fsEntered = false;
   var leaveCount = 0;
   var lastLeaveTs = 0;
   var suppressUntil = 0;
@@ -17,9 +22,19 @@
     var st = document.createElement("style");
     st.id = "ptb-qg-style";
     st.textContent = [
+      "body.ptb-qg-locked #pane-quiz .quiz-card { display: none !important; }",
+      "body.ptb-qg-locked #pane-quiz .ptb-qg-slide-locked { display: none !important; }",
+      "body:not(.ptb-qg-locked) #ptb-qg-gate { display: none !important; }",
       "body.ptb-qg-active { padding-top: 44px; }",
       "body.ptb-qg-active header.ptb-bar { top: 44px; }",
       "body.ptb-qg-active #pane-quiz, body.ptb-qg-active #pane-quiz * { user-select: none !important; -webkit-user-select: none !important; }",
+      "#ptb-qg-gate { background: #ffffff; border: 2px dashed #2563eb; border-radius: 16px; padding: 26px 22px; text-align: center; margin: 18px 0; box-shadow: 0 8px 24px rgba(15,23,42,0.06); }",
+      "#ptb-qg-gate h4 { margin: 0 0 8px; font-size: 18px; font-weight: 800; color: #1e3a8a; }",
+      "#ptb-qg-gate p { margin: 0 auto 14px; max-width: 600px; font-size: 14px; line-height: 1.6; color: #334155; }",
+      "#ptb-qg-cancel-alert { display: none; max-width: 620px; margin: 0 auto 16px; background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; color: #991b1b; padding: 11px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 700; text-align: left; }",
+      "#ptb-qg-cancel-alert.show { display: block; }",
+      ".ptb-qg-gate-btn { background: #10b981; color: #fff; border: 0; border-radius: 10px; padding: 11px 22px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(16,185,129,0.3); }",
+      ".ptb-qg-gate-btn:hover { background: #059669; }",
       "#ptb-qg-bar { position: fixed; top: 0; left: 0; right: 0; min-height: 44px; background: linear-gradient(90deg, #0f172a, #1e293b); color: #f8fafc; border-bottom: 2px solid #f59e0b; display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 16px; z-index: 99990; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,0.28); flex-wrap: wrap; }",
       "#ptb-qg-bar.show { display: flex; }",
       ".ptb-qg-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; }",
@@ -30,8 +45,6 @@
       ".ptb-qg-btn:hover { background: rgba(255,255,255,0.22); }",
       ".ptb-qg-btn.stop { background: #dc2626; border-color: #ef4444; }",
       ".ptb-qg-btn.stop:hover { background: #b91c1c; }",
-      ".ptb-qg-btn.fs { background: #2563eb; border-color: #3b82f6; }",
-      ".ptb-qg-btn.fs:hover { background: #1d4ed8; }",
       "#ptb-qg-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.78); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 99999; }",
       "#ptb-qg-modal.show { display: flex; }",
       ".ptb-qg-card { background: #fff; color: #0f172a; max-width: 460px; width: 100%; border-radius: 16px; padding: 24px; box-shadow: 0 24px 50px rgba(0,0,0,0.4); border-top: 6px solid #dc2626; text-align: center; }",
@@ -48,52 +61,75 @@
   }
 
   function ensureUI() {
-    if (document.getElementById("ptb-qg-bar")) return;
     injectStyles();
 
-    var bar = document.createElement("div");
-    bar.id = "ptb-qg-bar";
-    bar.innerHTML =
-      '<div class="ptb-qg-left">' +
-        '<span>🛡️ Chế độ làm trắc nghiệm</span>' +
-        '<span class="ptb-qg-pill" id="ptb-qg-bar-warn">Rời màn hình: 0 lần</span>' +
-        '<span id="ptb-qg-fs-hint" style="font-size:12px; color:#94a3b8; display:none;">(Đã thoát toàn màn hình)</span>' +
-      '</div>' +
-      '<div class="ptb-qg-actions">' +
-        '<button type="button" class="ptb-qg-btn fs" id="ptb-qg-fs-btn">⛶ Bật toàn màn hình</button>' +
-        '<button type="button" class="ptb-qg-btn stop" id="ptb-qg-stop-btn">🚪 Dừng làm trắc nghiệm</button>' +
-      '</div>';
-    document.body.appendChild(bar);
+    var quizPane = document.getElementById("pane-quiz");
+    if (quizPane && !document.getElementById("ptb-qg-gate")) {
+      // Đánh dấu các slide chỉ chứa câu hỏi để ẩn gọn trong TV Mode khi đang khóa đề
+      quizPane.querySelectorAll(".ptb-slide").forEach(function (sl) {
+        if (sl.querySelector(".quiz-card") && !sl.querySelector(".quiz-score-banner")) {
+          sl.classList.add("ptb-qg-slide-locked");
+        }
+      });
 
-    var modal = document.createElement("div");
-    modal.id = "ptb-qg-modal";
-    modal.innerHTML =
-      '<div class="ptb-qg-card" role="dialog" aria-modal="true">' +
-        '<h3>⚠️ Cảnh báo chuyển tab / rời màn hình</h3>' +
-        '<p id="ptb-qg-modal-msg">Hệ thống ghi nhận em vừa rời khỏi màn hình làm trắc nghiệm.</p>' +
-        '<div class="ptb-qg-mbtns">' +
-          '<button type="button" class="ptb-qg-mbtn resume" id="ptb-qg-resume-btn">↩️ Tiếp tục làm bài (Toàn màn hình)</button>' +
-          '<button type="button" class="ptb-qg-mbtn quit" id="ptb-qg-quit-btn">🚪 Dừng làm trắc nghiệm</button>' +
+      var banner = quizPane.querySelector(".quiz-score-banner");
+      if (banner) {
+        var gate = document.createElement("div");
+        gate.id = "ptb-qg-gate";
+        gate.innerHTML =
+          '<div id="ptb-qg-cancel-alert"></div>' +
+          '<h4>🔒 Chế Độ Làm Trắc Nghiệm Toàn Màn Hình</h4>' +
+          '<p>Nhấn nút bên dưới để mở toàn bộ <strong>' + quizPane.querySelectorAll(".quiz-card").length + ' câu hỏi</strong>. ' +
+          'Lưu ý: nếu em <strong>thoát toàn màn hình</strong> hoặc <strong>dừng giữa chừng</strong> khi chưa trả lời hết câu hỏi, bài làm sẽ bị <strong>hủy để làm lại từ đầu</strong>.</p>' +
+          '<button type="button" class="ptb-qg-gate-btn" id="ptb-qg-gate-start">🚀 Bắt đầu làm bài (Toàn màn hình)</button>' +
+          '<p style="margin-top:12px; font-size:12.5px; color:#64748b;">Nếu chưa muốn làm trắc nghiệm, em có thể bấm các tab <strong>Lý thuyết / Mô phỏng / Thực hành</strong> phía trên để học bình thường.</p>';
+        banner.parentNode.insertBefore(gate, banner.nextSibling);
+        document.getElementById("ptb-qg-gate-start").addEventListener("click", startQuizGuard);
+      }
+    }
+
+    if (!document.getElementById("ptb-qg-bar")) {
+      var bar = document.createElement("div");
+      bar.id = "ptb-qg-bar";
+      bar.innerHTML =
+        '<div class="ptb-qg-left">' +
+          '<span>🛡️ Đang làm trắc nghiệm (Toàn màn hình)</span>' +
+          '<span class="ptb-qg-pill" id="ptb-qg-bar-warn">Rời tab: 0 lần</span>' +
         '</div>' +
-      '</div>';
-    document.body.appendChild(modal);
+        '<div class="ptb-qg-actions">' +
+          '<button type="button" class="ptb-qg-btn stop" id="ptb-qg-stop-btn">🚪 Dừng làm trắc nghiệm</button>' +
+        '</div>';
+      document.body.appendChild(bar);
 
-    var toast = document.createElement("div");
-    toast.id = "ptb-qg-toast";
-    document.body.appendChild(toast);
+      var modal = document.createElement("div");
+      modal.id = "ptb-qg-modal";
+      modal.innerHTML =
+        '<div class="ptb-qg-card" role="dialog" aria-modal="true">' +
+          '<h3>⚠️ Cảnh báo chuyển tab / rời màn hình</h3>' +
+          '<p id="ptb-qg-modal-msg">Hệ thống ghi nhận em vừa rời khỏi màn hình làm trắc nghiệm.</p>' +
+          '<div class="ptb-qg-mbtns">' +
+            '<button type="button" class="ptb-qg-mbtn resume" id="ptb-qg-resume-btn">↩️ Quay lại làm bài</button>' +
+            '<button type="button" class="ptb-qg-mbtn quit" id="ptb-qg-quit-btn">🚪 Dừng (Hủy bài làm)</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
 
-    document.getElementById("ptb-qg-fs-btn").addEventListener("click", requestFS);
-    document.getElementById("ptb-qg-stop-btn").addEventListener("click", function () {
-      stopQuizGuard(true);
-    });
-    document.getElementById("ptb-qg-resume-btn").addEventListener("click", function () {
-      modal.classList.remove("show");
-      requestFS();
-    });
-    document.getElementById("ptb-qg-quit-btn").addEventListener("click", function () {
-      modal.classList.remove("show");
-      stopQuizGuard(true);
-    });
+      var toast = document.createElement("div");
+      toast.id = "ptb-qg-toast";
+      document.body.appendChild(toast);
+
+      document.getElementById("ptb-qg-stop-btn").addEventListener("click", function () {
+        stopQuizGuard(true);
+      });
+      document.getElementById("ptb-qg-resume-btn").addEventListener("click", function () {
+        modal.classList.remove("show");
+        if (!isFS()) requestFS();
+      });
+      document.getElementById("ptb-qg-quit-btn").addEventListener("click", function () {
+        modal.classList.remove("show");
+        stopQuizGuard(true);
+      });
+    }
   }
 
   function showToast(msg) {
@@ -104,7 +140,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       t.classList.remove("show");
-    }, 2200);
+    }, 2400);
   }
 
   function isFS() {
@@ -112,14 +148,14 @@
   }
 
   function requestFS() {
-    suppressUntil = Date.now() + 500;
+    suppressUntil = Date.now() + 600;
     var el = document.documentElement;
     var fn = el.requestFullscreen || el.webkitRequestFullscreen;
-    if (fn) {
-      try {
-        var p = fn.call(el);
-        if (p && typeof p.catch === "function") p.catch(function () {});
-      } catch (e) {}
+    if (!fn) return null;
+    try {
+      return fn.call(el);
+    } catch (e) {
+      return null;
     }
   }
 
@@ -134,10 +170,60 @@
     }
   }
 
+  function getQuizProgress() {
+    var total = document.querySelectorAll("#pane-quiz .quiz-card").length;
+    var answered = document.querySelectorAll('#pane-quiz .quiz-card[data-answered="true"]').length;
+    return { total: total, answered: answered, complete: total > 0 && answered >= total };
+  }
+
+  function resetQuizState() {
+    document.querySelectorAll("#pane-quiz .quiz-card").forEach(function (card) {
+      delete card.dataset.answered;
+      card.classList.remove("answered-correct", "answered-wrong");
+      card.querySelectorAll(".quiz-option").forEach(function (opt) {
+        opt.classList.remove("correct", "wrong");
+        var radio = opt.querySelector('input[type="radio"]');
+        if (radio) {
+          radio.checked = false;
+          radio.disabled = false;
+        }
+      });
+      var fb = card.querySelector(".quiz-feedback");
+      if (fb) {
+        fb.classList.remove("show", "success", "error");
+        fb.innerHTML = "";
+      }
+    });
+    if (typeof quizStats !== "undefined") {
+      Object.keys(quizStats).forEach(function (k) {
+        if (k !== "total" && k !== "answered" && k !== "correct") delete quizStats[k];
+      });
+      quizStats.total = 0;
+      quizStats.answered = 0;
+      quizStats.correct = 0;
+    }
+    var scoreEl = document.getElementById("quiz-score-display");
+    if (scoreEl) scoreEl.innerText = "0 / 0";
+    if (typeof window.updateL8QuizProgress === "function") window.updateL8QuizProgress();
+    if (typeof window.updateL7QuizProgress === "function") window.updateL7QuizProgress();
+  }
+
+  function setCancelAlert(msg) {
+    var box = document.getElementById("ptb-qg-cancel-alert");
+    if (!box) return;
+    if (msg) {
+      box.textContent = msg;
+      box.classList.add("show");
+    } else {
+      box.textContent = "";
+      box.classList.remove("show");
+    }
+  }
+
   function syncCounters() {
     var barWarn = document.getElementById("ptb-qg-bar-warn");
     if (barWarn) {
-      barWarn.textContent = "Rời màn hình: " + leaveCount + " lần";
+      barWarn.textContent = "Rời tab: " + leaveCount + " lần";
       barWarn.classList.toggle("danger", leaveCount > 0);
     }
     var bannerWarn = document.getElementById("ptb-qg-banner-warn");
@@ -147,44 +233,112 @@
     }
     var startBtn = document.getElementById("ptb-qg-start-btn");
     if (startBtn) {
-      startBtn.textContent = active ? "🟢 Đang bật toàn màn hình" : "🚀 Bắt đầu làm bài (Toàn màn hình)";
+      startBtn.textContent = active ? "🟢 Đang làm bài (Toàn màn hình)" : "🚀 Bắt đầu làm bài (Toàn màn hình)";
     }
-    var fsHint = document.getElementById("ptb-qg-fs-hint");
-    var fsBtn = document.getElementById("ptb-qg-fs-btn");
-    if (fsHint && fsBtn) {
-      var inFs = isFS();
-      fsHint.style.display = active && !inFs ? "inline" : "none";
-      fsBtn.style.display = active && !inFs ? "inline-block" : "none";
-    }
+  }
+
+  function finalizeStart() {
+    if (!pendingStart && !isFS()) return;
+    pendingStart = false;
+    active = true;
+    fsEntered = true;
+    suppressUntil = Date.now() + 600;
+    setCancelAlert("");
+    document.body.classList.remove("ptb-qg-locked");
+    document.body.classList.add("ptb-qg-active");
+    var bar = document.getElementById("ptb-qg-bar");
+    if (bar) bar.classList.add("show");
+    syncCounters();
   }
 
   function startQuizGuard() {
     ensureUI();
-    userStopped = false;
-    active = true;
-    suppressUntil = Date.now() + 600;
-    document.body.classList.add("ptb-qg-active");
-    document.getElementById("ptb-qg-bar").classList.add("show");
-    requestFS();
+    setCancelAlert("");
+    pendingStart = true;
+    var p = requestFS();
+    if (p && typeof p.then === "function") {
+      p.then(function () {
+        finalizeStart();
+      }).catch(function () {
+        pendingStart = false;
+        active = false;
+        fsEntered = false;
+        if (!isTeacherMode) document.body.classList.add("ptb-qg-locked");
+        setCancelAlert("⚠️ Trình duyệt chưa bật được chế độ Toàn màn hình. Em hãy cho phép Toàn màn hình để mở đề trắc nghiệm.");
+        syncCounters();
+      });
+    } else if (isFS()) {
+      finalizeStart();
+    }
+  }
+
+  function cancelAndLock(reasonMsg) {
+    active = false;
+    pendingStart = false;
+    fsEntered = false;
+    document.body.classList.remove("ptb-qg-active");
+    if (!isTeacherMode) document.body.classList.add("ptb-qg-locked");
+    var bar = document.getElementById("ptb-qg-bar");
+    var modal = document.getElementById("ptb-qg-modal");
+    if (bar) bar.classList.remove("show");
+    if (modal) modal.classList.remove("show");
+    resetQuizState();
+    setCancelAlert(reasonMsg);
     syncCounters();
   }
 
   function stopQuizGuard(byUser) {
+    var prog = getQuizProgress();
+    var wasActive = active;
     active = false;
-    if (byUser) userStopped = true;
+    pendingStart = false;
+    fsEntered = false;
     document.body.classList.remove("ptb-qg-active");
     var bar = document.getElementById("ptb-qg-bar");
     var modal = document.getElementById("ptb-qg-modal");
     if (bar) bar.classList.remove("show");
     if (modal) modal.classList.remove("show");
+
+    if (!prog.complete) {
+      resetQuizState();
+      if (!isTeacherMode) document.body.classList.add("ptb-qg-locked");
+      if (wasActive && byUser) {
+        setCancelAlert("ℹ️ Em đã dừng làm trắc nghiệm nên bài làm dở đã được hủy. Bấm Bắt đầu để làm lại từ đầu bất cứ lúc nào.");
+      }
+    }
     exitFS();
     syncCounters();
   }
 
   function resetQuizGuardCount() {
     leaveCount = 0;
-    userStopped = false;
     syncCounters();
+  }
+
+  function onFullscreenChange() {
+    if (isFS()) {
+      if (pendingStart) finalizeStart();
+      syncCounters();
+      return;
+    }
+    // Học sinh thoát toàn màn hình giữa chừng
+    if (active && fsEntered) {
+      var prog = getQuizProgress();
+      if (prog.complete) {
+        active = false;
+        fsEntered = false;
+        document.body.classList.remove("ptb-qg-active");
+        var bar = document.getElementById("ptb-qg-bar");
+        var modal = document.getElementById("ptb-qg-modal");
+        if (bar) bar.classList.remove("show");
+        if (modal) modal.classList.remove("show");
+        syncCounters();
+        showToast("✅ Em đã hoàn thành đủ " + prog.total + " câu! Điểm của em được giữ nguyên.");
+      } else {
+        cancelAndLock("❌ Bài làm đã bị hủy vì em đã thoát toàn màn hình khi chưa hoàn thành hết " + prog.total + " câu! Bấm Bắt đầu để làm lại từ đầu.");
+        showToast("❌ Đã thoát toàn màn hình — bài làm bị hủy, làm lại từ đầu!");
+      }
+    }
   }
 
   function handleLeave(reason) {
@@ -198,7 +352,7 @@
     if (msgEl) {
       msgEl.innerHTML =
         "Hệ thống ghi nhận em vừa <strong>" + reason + "</strong> (lần thứ <strong>" + leaveCount + "</strong>).<br>" +
-        "Nếu muốn xem phần Lý thuyết / Thực hành hoặc nghỉ làm trắc nghiệm, em hãy bấm <strong>Dừng làm trắc nghiệm</strong>.";
+        "Nếu muốn xem phần Lý thuyết / Thực hành hoặc nghỉ làm bài, em hãy bấm <strong>Dừng (Hủy bài làm)</strong>.";
     }
     var modal = document.getElementById("ptb-qg-modal");
     if (modal) modal.classList.add("show");
@@ -212,8 +366,8 @@
     if (!document.hidden) handleLeave("rời khỏi cửa sổ làm bài");
   });
 
-  document.addEventListener("fullscreenchange", syncCounters);
-  document.addEventListener("webkitfullscreenchange", syncCounters);
+  document.addEventListener("fullscreenchange", onFullscreenChange);
+  document.addEventListener("webkitfullscreenchange", onFullscreenChange);
 
   // Chặn chuột phải, copy, cắt, chọn chữ khi đang làm trắc nghiệm
   ["copy", "cut", "contextmenu", "selectstart", "dragstart"].forEach(function (ev) {
@@ -251,29 +405,30 @@
     }
   }, true);
 
+  // Khóa ngay từ đầu (trừ khi giáo viên mở ?gv=1)
+  if (!isTeacherMode && document.body) {
+    document.body.classList.add("ptb-qg-locked");
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    if (!isTeacherMode) document.body.classList.add("ptb-qg-locked");
     ensureUI();
-    // Tự động tắt giám sát nếu học sinh chuyển sang tab khác hoặc rời sang bài khác
+    syncCounters();
+
+    // Cho phép học sinh chuyển sang tab khác / bài khác bất cứ lúc nào nếu không làm trắc nghiệm nữa
     document.addEventListener("click", function (e) {
       var tabBtn = e.target.closest && e.target.closest(".tab-btn[data-tab]");
       if (tabBtn) {
         var tab = tabBtn.getAttribute("data-tab");
-        if (tab !== "quiz") {
-          if (active) stopQuizGuard(false);
-          userStopped = false;
+        if (tab !== "quiz" && (active || pendingStart)) {
+          stopQuizGuard(false);
         }
         return;
       }
 
       var navLink = e.target.closest && e.target.closest(".ptb-home, .ptb-menu a, .ptb-step, .pager-btn, .footer-links a");
-      if (navLink && active) {
+      if (navLink && (active || pendingStart)) {
         stopQuizGuard(false);
-        return;
-      }
-
-      var opt = e.target.closest && e.target.closest("#pane-quiz .quiz-option");
-      if (opt && !active && !userStopped) {
-        startQuizGuard();
       }
     });
   });
