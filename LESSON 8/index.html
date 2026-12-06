@@ -75,7 +75,7 @@
       <nav class="lesson-tabs" aria-label="Điều hướng bài học">
           <button type="button" class="tab-btn active" data-tab="theory" title="Lý Thuyết &amp; Quy Trình 4 Bước">📖 Lý thuyết</button>
           <button type="button" class="tab-btn" data-tab="simulator" title="Giả Lập Hoang Đảo &amp; Code Lab">🏝️ Mô phỏng</button>
-          <button type="button" class="tab-btn" data-tab="quiz" title="Thử Thách Trắc Nghiệm (12 Câu)">🎯 Trắc nghiệm · 12 câu</button>
+          <button type="button" class="tab-btn" data-tab="quiz" title="Thử Thách Trắc Nghiệm (20 Câu)">🎯 Trắc nghiệm · 20 câu</button>
           <button type="button" class="tab-btn" data-tab="practice" title="Bài Tập Thực Hành">💻 Thực hành</button>
       </nav>
       <div class="ptb-tools">
@@ -323,19 +323,19 @@ else:
     </div>
 
     <!-- =========================================================================
-         TAB 3: TRẮC NGHIỆM TỔNG HỢP (12 CÂU · CHẾ ĐỘ TOÀN MÀN HÌNH)
+         TAB 3: TRẮC NGHIỆM TỔNG HỢP (20 CÂU · CHẾ ĐỘ TOÀN MÀN HÌNH)
          ========================================================================= -->
     <div id="pane-quiz" class="tab-pane" hidden>
       <div class="quiz-container">
         <div class="quiz-score-banner">
           <div style="flex:1; min-width:240px;">
             <h3 style="font-size:20px; font-weight:800; margin-bottom:4px;">🎯 Thử Thách Trắc Nghiệm Bài 8</h3>
-            <p style="font-size:13.5px; opacity:0.92;">Câu 1–8: Cốt lõi (Cả lớp) · Câu 9–12: ⭐ Nâng cao · Thoát toàn màn hình khi chưa làm xong sẽ hủy bài làm lại từ đầu</p>
+            <p style="font-size:13.5px; opacity:0.92;">Câu 1–12: Cốt lõi (Cả lớp) · Câu 13–20: ⭐ Nâng cao · Thoát toàn màn hình khi chưa làm xong sẽ hủy bài làm lại từ đầu</p>
             <div style="margin-top:10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
               <div style="flex:1; max-width:220px; height:8px; background:rgba(255,255,255,0.25); border-radius:999px; overflow:hidden;">
                 <div id="l8-quiz-bar" style="width:0%; height:100%; background:#4ade80; transition:width .25s ease;"></div>
               </div>
-              <span id="l8-quiz-progress" style="font-size:12.5px; font-weight:700; opacity:0.95;">Đã làm: 0 / 12 câu</span>
+              <span id="l8-quiz-progress" style="font-size:12.5px; font-weight:700; opacity:0.95;">Đã làm: 0 / 20 câu</span>
               <span id="ptb-qg-banner-warn" style="background:rgba(255,255,255,0.16); color:#fef08a; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:800;">⚠️ Rời tab: 0 lần</span>
             </div>
             <div style="margin-top:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -455,19 +455,69 @@ for i in range(n + 1):
         </div>
 
         <div class="quiz-card" id="l8q9">
-          <div class="quiz-q-num">Câu 9 · ⭐ Nâng cao</div>
-          <div class="quiz-q-text">Đoạn lệnh nào in ra màn hình đúng 4 dòng sau (các chữ số dính liền nhau)?<br><code>1111</code><br><code>2222</code><br><code>3333</code><br><code>4444</code></div>
+          <div class="quiz-q-num">Câu 9 · Cốt lõi</div>
+          <div class="quiz-q-text">Hàm <code>range(10, 0, -2)</code> sinh ra dãy số nào dưới đây?</div>
           <div class="quiz-options">
-            <label class="quiz-option" onclick="selectQuizOption('l8q9', 0, false, 'print(i, i, i, i) sẽ tự chèn dấu cách giữa các số: 1 1 1 1.')"><input type="radio" name="l8q9"><span>A. <code>for i in range(1, 5): print(i, i, i, i)</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l8q9', 1, false, 'range(1, 4) chỉ chạy 1, 2, 3 (thiếu dòng 4444).')"><input type="radio" name="l8q9"><span>B. <code>for i in range(1, 4): print(str(i) * 4)</code></span></label>
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q9', 2, true, 'Tuyệt vời! range(1, 5) chạy đủ 1..4 và str(i) * 4 lặp chuỗi dính liền không có dấu cách!')"><input type="radio" name="l8q9"><span>C. <code>for i in range(1, 5): print(str(i) * 4)</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l8q9', 3, false, 'range(0, 4) bắt đầu từ 0000 và dừng ở 3333.')"><input type="radio" name="l8q9"><span>D. <code>for i in range(0, 4): print(str(i) * 4)</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q9', 0, false, 'Tham số stop = 0 KHÔNG được lấy vào dãy kết quả.')"><input type="radio" name="l8q9"><span>A. <code>10, 8, 6, 4, 2, 0</code></span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q9', 1, true, 'Chính xác! Bắt đầu từ 10, mỗi bước giảm 2 (step = -2) và dừng trước 0 nên thu được 10, 8, 6, 4, 2.')"><input type="radio" name="l8q9"><span>B. <code>10, 8, 6, 4, 2</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q9', 2, false, 'step = -2 nghĩa là mỗi lần giảm 2 đơn vị, không phải giảm 1.')"><input type="radio" name="l8q9"><span>C. <code>10, 9, 8, 7, 6</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q9', 3, false, 'Python hỗ trợ bước nhảy âm hoàn toàn hợp lệ khi start > stop.')"><input type="radio" name="l8q9"><span>D. Chương trình báo lỗi vì bước nhảy là số âm</span></label>
           </div>
           <div class="quiz-feedback"></div>
         </div>
 
         <div class="quiz-card" id="l8q10">
-          <div class="quiz-q-num">Câu 10 · ⭐ Nâng cao</div>
+          <div class="quiz-q-num">Câu 10 · Cốt lõi</div>
+          <div class="quiz-q-text">Điểm khác nhau cơ bản giữa hai lệnh <code>break</code> và <code>continue</code> bên trong vòng lặp là gì?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" onclick="selectQuizOption('l8q10', 0, false, 'Cả break và continue đều dùng được trong cả vòng for lẫn vòng while.')"><input type="radio" name="l8q10"><span>A. <code>break</code> chỉ dùng cho <code>for</code>, còn <code>continue</code> chỉ dùng cho <code>while</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q10', 1, false, 'Chỉ có break mới thoát hẳn vòng lặp; continue chỉ bỏ qua lượt hiện tại.')"><input type="radio" name="l8q10"><span>B. Cả hai đều dừng hẳn toàn bộ vòng lặp ngay lập tức</span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q10', 2, true, 'Đúng rồi! break thoát hẳn vòng lặp; còn continue chỉ bỏ qua các lệnh phía dưới của lượt hiện tại để sang lượt tiếp theo.')"><input type="radio" name="l8q10"><span>C. <code>break</code> thoát hẳn vòng lặp; <code>continue</code> bỏ qua phần còn lại của lượt hiện tại và sang lượt kế tiếp</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q10', 3, false, 'continue chỉ điều khiển luồng bên trong vòng lặp, không thoát chương trình.')"><input type="radio" name="l8q10"><span>D. <code>continue</code> dùng để kết thúc toàn bộ chương trình Python</span></label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card" id="l8q11">
+          <div class="quiz-q-num">Câu 11 · Cốt lõi</div>
+          <div class="quiz-q-text">Khi người dùng nhập số <code>5</code> vào đoạn code bên dưới, màn hình sẽ in ra kết quả gì?</div>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">x = input("Nhập số: ")
+print(x * 3)</pre>
+          <div class="quiz-options">
+            <label class="quiz-option" onclick="selectQuizOption('l8q11', 0, false, 'Muốn ra 15 phải ép kiểu int(input(...)) trước! Ở đây x vẫn là chuỗi \"5\".')"><input type="radio" name="l8q11"><span>A. <code>15</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q11', 1, false, 'Python thực hiện phép nhân chuỗi chứ không in chuỗi \"5 * 3\".')"><input type="radio" name="l8q11"><span>B. <code>5 * 3</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q11', 2, false, 'Nhân một chuỗi với số nguyên hoàn toàn hợp lệ trong Python.')"><input type="radio" name="l8q11"><span>C. Chương trình báo lỗi</span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q11', 3, true, 'Rất tỉnh táo! input() luôn trả về kiểu chuỗi (str), nên \"5\" * 3 lặp chuỗi thành \"555\".')"><input type="radio" name="l8q11"><span>D. <code>555</code></span></label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card" id="l8q12">
+          <div class="quiz-q-num">Câu 12 · Cốt lõi</div>
+          <div class="quiz-q-text">Thứ tự đúng của <strong>Quy trình 4 bước giải quyết một bài toán lập trình lớn</strong> là gì?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" onclick="selectQuizOption('l8q12', 0, false, 'Chưa hiểu đề và chia mảnh mà gõ code ngay rất dễ sai logic và rối cấu trúc.')"><input type="radio" name="l8q12"><span>A. Gõ code ngay → Sửa lỗi → Chia nhỏ mảnh ghép → Đọc lại đề</span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q12', 1, true, 'Chuẩn xác! Hiểu rõ Input/Output → Chia nhỏ thành từng mảnh → Dựng khung sườn & lắp ghép → Chạy thử test & soát lỗi.')"><input type="radio" name="l8q12"><span>B. Hiểu đề &amp; Input/Output → Chia nhỏ mảnh ghép → Dựng khung sườn &amp; lắp ghép → Chạy thử test &amp; soát lỗi</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q12', 2, false, 'Phải hiểu đề & Input/Output ngay ở Bước 1 trước khi chia nhỏ hay viết code.')"><input type="radio" name="l8q12"><span>C. Chia nhỏ mảnh ghép → Chạy thử test → Hiểu đề &amp; Input/Output → Dựng khung sườn</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q12', 3, false, 'Không thể dựng khung sườn và chạy thử test khi chưa xác định yêu cầu đề bài.')"><input type="radio" name="l8q12"><span>D. Dựng khung sườn → Chạy thử test → Đổi tên biến → Hiểu đề</span></label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card" id="l8q13">
+          <div class="quiz-q-num">Câu 13 · ⭐ Nâng cao</div>
+          <div class="quiz-q-text">Đoạn lệnh nào in ra màn hình đúng 4 dòng sau (các chữ số dính liền nhau)?<br><code>1111</code><br><code>2222</code><br><code>3333</code><br><code>4444</code></div>
+          <div class="quiz-options">
+            <label class="quiz-option" onclick="selectQuizOption('l8q13', 0, false, 'print(i, i, i, i) sẽ tự chèn dấu cách giữa các số: 1 1 1 1.')"><input type="radio" name="l8q13"><span>A. <code>for i in range(1, 5): print(i, i, i, i)</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q13', 1, false, 'range(1, 4) chỉ chạy 1, 2, 3 (thiếu dòng 4444).')"><input type="radio" name="l8q13"><span>B. <code>for i in range(1, 4): print(str(i) * 4)</code></span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q13', 2, true, 'Tuyệt vời! range(1, 5) chạy đủ 1..4 và str(i) * 4 lặp chuỗi dính liền không có dấu cách!')"><input type="radio" name="l8q13"><span>C. <code>for i in range(1, 5): print(str(i) * 4)</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q13', 3, false, 'range(0, 4) bắt đầu từ 0000 và dừng ở 3333.')"><input type="radio" name="l8q13"><span>D. <code>for i in range(0, 4): print(str(i) * 4)</code></span></label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card" id="l8q14">
+          <div class="quiz-q-num">Câu 14 · ⭐ Nâng cao</div>
           <div class="quiz-q-text">Cho đoạn chương trình sau. Kết quả xuất ra màn hình là gì?</div>
           <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">i = 0
 while i &lt; 10:
@@ -478,34 +528,103 @@ while i &lt; 10:
     if i == 7:
         break</pre>
           <div class="quiz-options">
-            <label class="quiz-option" onclick="selectQuizOption('l8q10', 0, false, 'Chú ý dòng print(i, end=\" \") nằm TRƯỚC lệnh if i == 7: break nên số 7 vẫn được in ra!')"><input type="radio" name="l8q10"><span>A. <code>1 2 3 5 6</code></span></label>
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q10', 1, true, 'Chính xác! Số 4 bị continue bỏ qua; số 7 được in ra rồi mới gặp break để thoát.')"><input type="radio" name="l8q10"><span>B. <code>1 2 3 5 6 7</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l8q10', 2, false, 'Khi i == 4 thì continue bỏ qua print, nên không có số 4.')"><input type="radio" name="l8q10"><span>C. <code>1 2 3 4 5 6</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l8q10', 3, false, 'Số 4 bị bỏ qua do continue.')"><input type="radio" name="l8q10"><span>D. <code>1 2 3 4 5 6 7</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q14', 0, false, 'Chú ý dòng print(i, end=\" \") nằm TRƯỚC lệnh if i == 7: break nên số 7 vẫn được in ra!')"><input type="radio" name="l8q14"><span>A. <code>1 2 3 5 6</code></span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q14', 1, true, 'Chính xác! Số 4 bị continue bỏ qua; số 7 được in ra rồi mới gặp break để thoát.')"><input type="radio" name="l8q14"><span>B. <code>1 2 3 5 6 7</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q14', 2, false, 'Khi i == 4 thì continue bỏ qua print, nên không có số 4.')"><input type="radio" name="l8q14"><span>C. <code>1 2 3 4 5 6</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q14', 3, false, 'Số 4 bị bỏ qua do continue.')"><input type="radio" name="l8q14"><span>D. <code>1 2 3 4 5 6 7</code></span></label>
           </div>
           <div class="quiz-feedback"></div>
         </div>
 
-        <div class="quiz-card" id="l8q11">
-          <div class="quiz-q-num">Câu 11 · ⭐ Nâng cao</div>
+        <div class="quiz-card" id="l8q15">
+          <div class="quiz-q-num">Câu 15 · ⭐ Nâng cao</div>
           <div class="quiz-q-text">Trong các phát biểu sau về cấu trúc lập trình, phát biểu nào là <strong>SAI</strong>?</div>
           <div class="quiz-options">
-            <label class="quiz-option" onclick="selectQuizOption('l8q11', 0, false, 'Đúng: mọi thuật toán đều dựng từ 3 cấu trúc Tuần tự, Rẽ nhánh, Lặp.')"><input type="radio" name="l8q11"><span>A. Có ba cấu trúc điều khiển cơ bản trong lập trình (tuần tự, rẽ nhánh, lặp)</span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l8q11', 1, false, 'Đúng: cấu trúc tuần tự thực hiện các lệnh từ trên xuống dưới.')"><input type="radio" name="l8q11"><span>B. Cấu trúc tuần tự gồm các câu lệnh được thực hiện lần lượt từ trên xuống dưới</span></label>
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q11', 2, true, 'Chính xác! Đây là phát biểu SAI: bên trong vòng lặp while hoàn toàn có thể lồng vòng lặp for (hoặc while khác).')"><input type="radio" name="l8q11"><span>C. Các câu lệnh bên trong vòng lặp <code>while</code> không thể chứa vòng lặp <code>for</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l8q11', 3, false, 'Đúng: vòng lặp vô hạn là vòng lặp chạy mãi không có điểm dừng.')"><input type="radio" name="l8q11"><span>D. Vòng lặp vô hạn là chuỗi các câu lệnh lặp lại mà không có điểm dừng</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q15', 0, false, 'Đúng: mọi thuật toán đều dựng từ 3 cấu trúc Tuần tự, Rẽ nhánh, Lặp.')"><input type="radio" name="l8q15"><span>A. Có ba cấu trúc điều khiển cơ bản trong lập trình (tuần tự, rẽ nhánh, lặp)</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q15', 1, false, 'Đúng: cấu trúc tuần tự thực hiện các lệnh từ trên xuống dưới.')"><input type="radio" name="l8q15"><span>B. Cấu trúc tuần tự gồm các câu lệnh được thực hiện lần lượt từ trên xuống dưới</span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q15', 2, true, 'Chính xác! Đây là phát biểu SAI: bên trong vòng lặp while hoàn toàn có thể lồng vòng lặp for (hoặc while khác).')"><input type="radio" name="l8q15"><span>C. Các câu lệnh bên trong vòng lặp <code>while</code> không thể chứa vòng lặp <code>for</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q15', 3, false, 'Đúng: vòng lặp vô hạn là vòng lặp chạy mãi không có điểm dừng.')"><input type="radio" name="l8q15"><span>D. Vòng lặp vô hạn là chuỗi các câu lệnh lặp lại mà không có điểm dừng</span></label>
           </div>
           <div class="quiz-feedback"></div>
         </div>
 
-        <div class="quiz-card" id="l8q12">
-          <div class="quiz-q-num">Câu 12 · ⭐ Nâng cao</div>
+        <div class="quiz-card" id="l8q16">
+          <div class="quiz-q-num">Câu 16 · ⭐ Nâng cao</div>
           <div class="quiz-q-text">Khi viết chương trình kiểm tra và in ra các số nguyên tố từ <code>2</code> đến <code>50</code>, biến cờ <code>is_prime = True</code> phải được đặt ở đâu?</div>
           <div class="quiz-options">
-            <label class="quiz-option" onclick="selectQuizOption('l8q12', 0, false, 'Nếu đặt ngoài cùng, chỉ cần 1 hợp số (như số 4) làm is_prime = False thì tất cả các số phía sau đều bị hiểu nhầm là không nguyên tố!')"><input type="radio" name="l8q12"><span>A. Đặt ngoài cùng, trước vòng <code>for i in range(2, 51):</code></span></label>
-            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q12', 1, true, 'Tuyệt vời! Phải đặt is_prime = True bên trong for i (ngay trước for j) để làm mới lại trạng thái cho từng số i.')"><input type="radio" name="l8q12"><span>B. Đặt bên trong <code>for i</code>, ngay trước vòng lặp kiểm tra ước <code>for j</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l8q12', 2, false, 'Đặt trong for j thì biến bị gán lại thành True ở mỗi ước -> sai kết quả!')"><input type="radio" name="l8q12"><span>C. Đặt bên trong vòng lặp kiểm tra ước <code>for j</code></span></label>
-            <label class="quiz-option" onclick="selectQuizOption('l8q12', 3, false, 'Đặt sau vòng lặp thì chưa có biến để dùng bên trong.')"><input type="radio" name="l8q12"><span>D. Đặt sau cùng khi vòng lặp kết thúc</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q16', 0, false, 'Nếu đặt ngoài cùng, chỉ cần 1 hợp số (như số 4) làm is_prime = False thì tất cả các số phía sau đều bị hiểu nhầm là không nguyên tố!')"><input type="radio" name="l8q16"><span>A. Đặt ngoài cùng, trước vòng <code>for i in range(2, 51):</code></span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q16', 1, true, 'Tuyệt vời! Phải đặt is_prime = True bên trong for i (ngay trước for j) để làm mới lại trạng thái cho từng số i.')"><input type="radio" name="l8q16"><span>B. Đặt bên trong <code>for i</code>, ngay trước vòng lặp kiểm tra ước <code>for j</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q16', 2, false, 'Đặt trong for j thì biến bị gán lại thành True ở mỗi ước -> sai kết quả!')"><input type="radio" name="l8q16"><span>C. Đặt bên trong vòng lặp kiểm tra ước <code>for j</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q16', 3, false, 'Đặt sau vòng lặp thì chưa có biến để dùng bên trong.')"><input type="radio" name="l8q16"><span>D. Đặt sau cùng khi vòng lặp kết thúc</span></label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card" id="l8q17">
+          <div class="quiz-q-num">Câu 17 · ⭐ Nâng cao</div>
+          <div class="quiz-q-text">Đoạn code vòng lặp lồng nhau dưới đây in ra số nào?</div>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">dem = 0
+for i in range(1, 4):
+    for j in range(1, i + 1):
+        dem += 1
+print(dem)</pre>
+          <div class="quiz-options">
+            <label class="quiz-option" onclick="selectQuizOption('l8q17', 0, false, 'i chỉ chạy 3 lần nhưng mỗi lượt i thì vòng trong chạy i lần, tổng là 1 + 2 + 3.')"><input type="radio" name="l8q17"><span>A. <code>3</code></span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q17', 1, true, 'Chính xác! Lượt i=1 chạy 1 lần, i=2 chạy 2 lần, i=3 chạy 3 lần -> dem = 1 + 2 + 3 = 6.')"><input type="radio" name="l8q17"><span>B. <code>6</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q17', 2, false, 'Nếu vòng trong là range(1, 4) cố định mới ra 3 * 3 = 9.')"><input type="radio" name="l8q17"><span>C. <code>9</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q17', 3, false, 'range(1, 4) dừng trước 4 nên chỉ có i = 1, 2, 3.')"><input type="radio" name="l8q17"><span>D. <code>10</code></span></label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card" id="l8q18">
+          <div class="quiz-q-num">Câu 18 · ⭐ Nâng cao</div>
+          <div class="quiz-q-text">Đoạn chương trình dưới đây gặp vấn đề gì khi chạy thử?</div>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">i = 1
+while i &lt;= 5:
+    if i == 3:
+        continue
+    print(i, end=" ")
+    i += 1</pre>
+          <div class="quiz-options">
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q18', 0, true, 'Quá chuẩn! Khi i == 3, lệnh continue nhảy thẳng về đầu while và BỎ QUA dòng i += 1 bên dưới -> i kẹt mãi ở giá trị 3!')"><input type="radio" name="l8q18"><span>A. In ra <code>1 2</code> rồi bị lặp vô tận</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q18', 1, false, 'Hãy để ý vị trí dòng i += 1: nó nằm DƯỚI lệnh continue!')"><input type="radio" name="l8q18"><span>B. In ra <code>1 2 4 5</code> rồi dừng bình thường</span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q18', 2, false, 'Khi i == 3 gặp continue nên không in số 3 và cũng không tăng i.')"><input type="radio" name="l8q18"><span>C. In ra <code>1 2 3 4 5</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q18', 3, false, 'Cú pháp Python hoàn toàn hợp lệ, lỗi này là lỗi logic khi chạy.')"><input type="radio" name="l8q18"><span>D. Báo lỗi cú pháp ngay khi chạy</span></label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card" id="l8q19">
+          <div class="quiz-q-num">Câu 19 · ⭐ Nâng cao</div>
+          <div class="quiz-q-text">Khi viết bài toán <strong>Tìm các số hoàn hảo bé hơn 100</strong> (số có tổng các ước thực sự bằng chính nó), hai lệnh <code>tong_uoc = 0</code> và <code>if tong_uoc == i:</code> phải đặt ở vị trí nào?</div>
+          <div class="quiz-options">
+            <label class="quiz-option" onclick="selectQuizOption('l8q19', 0, false, 'Đặt ngoài for i thì tong_uoc bị cộng dồn của mọi số i lại với nhau -> sai toàn bộ!')"><input type="radio" name="l8q19"><span>A. Cả hai đặt ngoài cùng, trước và sau vòng <code>for i</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q19', 1, false, 'Nếu đặt tong_uoc = 0 trong for j thì nó bị xóa về 0 ở mỗi ước j!')"><input type="radio" name="l8q19"><span>B. <code>tong_uoc = 0</code> đặt trong <code>for j</code>; <code>if tong_uoc == i:</code> đặt ngoài <code>for i</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q19', 2, false, 'Đặt if trong for j thì kiểm tra dở dang khi chưa cộng xong các ước của i.')"><input type="radio" name="l8q19"><span>C. <code>tong_uoc = 0</code> đặt trước <code>for i</code>; <code>if tong_uoc == i:</code> đặt bên trong <code>for j</code></span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q19', 3, true, 'Xuất sắc! Reset tong_uoc = 0 ở đầu mỗi lượt i, cộng ước xong hết vòng for j mới kiểm tra if tong_uoc == i:.')"><input type="radio" name="l8q19"><span>D. <code>tong_uoc = 0</code> đặt trong <code>for i</code> (trước <code>for j</code>); <code>if tong_uoc == i:</code> đặt trong <code>for i</code> (ngay sau <code>for j</code>)</span></label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-card" id="l8q20">
+          <div class="quiz-q-num">Câu 20 · ⭐ Nâng cao</div>
+          <div class="quiz-q-text">Đoạn chương trình dưới đây in ra kết quả cuối cùng của biến <code>s</code> bằng bao nhiêu?</div>
+          <pre style="background:#0f172a; color:#e2e8f0; padding:12px 16px; border-radius:8px; font-family:var(--font-mono); font-size:14px; margin-bottom:14px;">s = 0
+for i in range(2, 10):
+    ok = True
+    for j in range(2, i):
+        if i % j == 0:
+            ok = False
+            break
+    if ok:
+        s += i
+print(s)</pre>
+          <div class="quiz-options">
+            <label class="quiz-option" onclick="selectQuizOption('l8q20', 0, false, 'Kiểm tra lại các số nguyên tố trong range(2, 10): 2, 3, 5, 7.')"><input type="radio" name="l8q20"><span>A. <code>10</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q20', 1, false, 'Đừng quên số nguyên tố 2 ở đầu range(2, 10) nhé!')"><input type="radio" name="l8q20"><span>B. <code>15</code></span></label>
+            <label class="quiz-option" data-correct="true" onclick="selectQuizOption('l8q20', 2, true, 'Tuyệt đỉnh! range(2, 10) gồm các số từ 2 đến 9, trong đó các số nguyên tố là 2, 3, 5, 7 -> s = 2 + 3 + 5 + 7 = 17.')"><input type="radio" name="l8q20"><span>C. <code>17</code></span></label>
+            <label class="quiz-option" onclick="selectQuizOption('l8q20', 3, false, 'Số 9 chia hết cho 3 nên không phải số nguyên tố!')"><input type="radio" name="l8q20"><span>D. <code>26</code></span></label>
           </div>
           <div class="quiz-feedback"></div>
         </div>
@@ -1124,7 +1243,7 @@ else: print("💀 GỤC NGÃ TRÊN HOANG ĐẢO...")</pre>
     // QUIZ PROGRESS & RESET (Tab 3)
     // =====================================================================
     function updateL8QuizProgress() {
-      const total = document.querySelectorAll("#pane-quiz .quiz-card").length || 12;
+      const total = document.querySelectorAll("#pane-quiz .quiz-card").length || 20;
       const done = (typeof quizStats !== "undefined" && quizStats.answered) ? quizStats.answered : 0;
       const pct = Math.round((done / total) * 100);
       const bar = document.getElementById("l8-quiz-bar");
